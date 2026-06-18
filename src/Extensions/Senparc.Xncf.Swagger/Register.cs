@@ -1,0 +1,222 @@
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Formatters;
+using Microsoft.AspNetCore.Mvc.Versioning;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.OpenApi;
+using Senparc.CO2NET;
+using Senparc.CO2NET.RegisterServices;
+using Senparc.CO2NET.WebApi;
+using Senparc.CO2NET.WebApi.WebApiEngines;
+using Senparc.Ncf.XncfBase;
+using Senparc.Xncf.Swagger.Builder;
+using Senparc.Xncf.Swagger.Models;
+using Senparc.Xncf.Swagger.Utils;
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json.Serialization;
+
+namespace Senparc.Xncf.Swagger
+{
+    [XncfOrder(0)]
+    [XncfRegister]
+    public partial class Register : XncfRegisterBase, IXncfRegister
+    {
+        /// <summary>
+        /// Api 默认文档地址，返回 null 则不生成 XML 文档
+        /// </summary>
+        public static Func<IWebHostEnvironment, string> ApiDocXmlPathFunc = (env) => Path.Combine(env.ContentRootPath, "App_Data", "ApiDocXml");
+
+        #region IRegister 接口
+
+        public override string Name => "Senparc.Xncf.Swagger";
+
+        public override string Uid => "712d56f6-989e-4b5f-b769-86a870543e8d";//必须确保全局唯一，生成后必须固定，已自动生成，也可自行修改
+
+        public override string Version => "0.7.1";//必须填写版本号
+
+        public override string MenuName => "接口说明文档";
+
+        public override string Icon => "fa fa-file-code-o";
+
+        public override string Description => "接口说明文档";
+
+        //public override IList<Type> Functions => new Type[] {  /*typeof(BuildXncf)*/ };
+
+        #endregion
+
+        public override IServiceCollection AddXncfModule(IServiceCollection services, IConfiguration configuration, IHostEnvironment env)
+        {
+            using (var scope = services.BuildServiceProvider().CreateScope())
+            {
+                var serviceProvider = scope.ServiceProvider;
+                //var env = serviceProvider.GetService<IWebHostEnvironment>();
+                IWebHostEnvironment webEnv = (env is IWebHostEnvironment webHostEnv)
+                                            ? webHostEnv
+                                            : serviceProvider.GetService<IWebHostEnvironment>();
+
+
+
+                #region 配置动态 API（必须在 Swagger 配置之前）
+
+                var docXmlPath = ApiDocXmlPathFunc?.Invoke(webEnv);// Path.Combine(env.ContentRootPath, "App_Data", "ApiDocXml");
+                var builder = services
+                    .AddMvcCore(options =>
+                    options.OutputFormatters.RemoveType<XmlSerializerOutputFormatter>()
+                )
+                .AddJsonOptions(options =>
+                {
+                    options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+                })
+                .AddApiExplorer();
+
+                if (!WebApiEngineExtensions.WebApiInitFinished)
+                {
+                    //services.AddAndInitDynamicApi(builder, options =>
+                    //{
+                    //    options.DocXmlPath = docXmlPath;
+                    //    options.DefaultRequestMethod = ApiRequestMethod.Get;
+                    //    options.BaseApiControllerType = null;
+                    //    options.CopyCustomAttributes = true;
+                    //    options.TaskCount = Environment.ProcessorCount * 4;
+                    //    options.ShowDetailApiLog = true;
+                    //    options.AdditionalAttributeFunc = null;
+                    //    options.ForbiddenExternalAccess = false;
+                    //    options.UseLowerCaseApiName = Senparc.CO2NET.Config.SenparcSetting.UseLowerCaseApiName ?? false;
+                    //});
+                }
+
+
+                #endregion
+
+                ConfigurationHelper.Configuration = configuration;
+                ConfigurationHelper.HostEnvironment = env;
+                ConfigurationHelper.WebHostEnvironment = webEnv;
+                ConfigurationHelper.SwaggerConfiguration = new ConfigurationBuilder()
+                    .AddJsonFile($"appsettings.json")
+                    .AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true, reloadOnChange: true).Build();
+
+                services.Configure<CustsomSwaggerOptions>(ConfigurationHelper.SwaggerConfiguration.GetSection("Swagger"));
+
+                ConfigurationHelper.CustsomSwaggerOptions = ConfigurationHelper.SwaggerConfiguration.GetSection("Swagger").Get<CustsomSwaggerOptions>() ?? new CustsomSwaggerOptions();
+
+                services.AddApiVersioning(x =>
+                {
+                    x.DefaultApiVersion = new ApiVersion(1, 0);
+                    x.AssumeDefaultVersionWhenUnspecified = true;
+                    x.ReportApiVersions = true;
+                    x.ApiVersionReader = new HeaderApiVersionReader("x-api-version");
+                });
+
+                //接口文档
+                #region Swagger
+
+                if (ConfigurationHelper.CustsomSwaggerOptions.Enabled)
+                {
+                    ConfigurationHelper.CustsomSwaggerOptions.AddSwaggerGenAction = c =>
+                               {
+                                   // Add JWT Bearer Authentication
+                                   c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+                                   {
+                                       Description = "JWT Authorization header using the Bearer scheme. Example: \"Bearer {token}\"",
+                                       Name = "Authorization",
+                                       In = ParameterLocation.Header,
+                                       Type = SecuritySchemeType.ApiKey,
+                                       Scheme = "Bearer"
+                                   });
+
+                                   c.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+                                    {
+                                        {
+                                            new OpenApiSecuritySchemeReference("Bearer", document),
+                                            new List<string>()
+                                        }
+                                    });
+
+                                   //c.AddSecurityRequirement(new OpenApiSecurityRequirement()
+                                   //{
+                                       
+                                   //    {
+                                   //        new OpenApiSecurityScheme
+                                   //        {
+                                   //             Reference = new OpenApiReference
+                                   //            {
+                                   //                Type = ReferenceType.SecurityScheme,
+                                   //                Id = "Bearer"
+                                   //            },
+
+                                   //            Scheme = "oauth2",
+                                   //            Name = "Bearer",
+                                   //            In = ParameterLocation.Header,
+                                   //        },
+                                   //        new List<string>()
+                                   //    }
+                                   //});
+
+                                   var xmlList = Directory.GetFiles(AppContext.BaseDirectory, "*.xml", SearchOption.AllDirectories);
+                                   foreach (var xml in xmlList)
+                                   {
+                                       c.IncludeXmlComments(xml, true);
+                                   }
+                               };
+                    ConfigurationHelper.CustsomSwaggerOptions.UseSwaggerAction = c => { };
+                    ConfigurationHelper.CustsomSwaggerOptions.UseSwaggerUIAction = c =>
+                    {
+                        c.DefaultModelExpandDepth(2);
+                        c.DefaultModelRendering(Swashbuckle.AspNetCore.SwaggerUI.ModelRendering.Model);
+                        c.DocExpansion(Swashbuckle.AspNetCore.SwaggerUI.DocExpansion.None);
+                        c.EnableDeepLinking();
+                        c.DisplayOperationId();
+
+                        // Configure JWT token input
+                        c.InjectJavascript("/swagger-custom/swagger-custom-script.js");
+                    };
+
+                    services.AddSwaggerCustom(docXmlPath);
+                }
+
+                #endregion
+            }
+
+            return base.AddXncfModule(services, configuration, env);
+        }
+
+        public override IApplicationBuilder UseXncfModule(IApplicationBuilder app, IRegisterService registerService)
+        {
+            // Add authentication middleware for Swagger UI
+            app.UseWhen(context => context.Request.Path.StartsWithSegments("/swagger"), appBuilder =>
+            {
+                appBuilder.Use(async (context, next) =>
+                {
+                    var isAuthenticated = context.User?.Identity?.IsAuthenticated ?? false;
+
+                    // 检查 Cookie 认证
+                    if (!isAuthenticated)
+                    {
+                        // 检查是否有有效的 JWT Token
+                        var authHeader = context.Request.Headers["Authorization"].FirstOrDefault();
+                        if (string.IsNullOrEmpty(authHeader) || !authHeader.StartsWith("Bearer "))
+                        {
+                            // 既没有 Cookie 认证也没有有效的 JWT，重定向到登录页
+                            var returnUrl = Uri.EscapeDataString(context.Request.Path + context.Request.QueryString);
+                            context.Response.Redirect($"/Admin/Login?returnUrl={returnUrl}");
+                            return;
+                        }
+                    }
+
+                    await next();
+                });
+            });
+
+            app.UseSwaggerCustom();
+            return base.UseXncfModule(app, registerService);
+        }
+
+    }
+}

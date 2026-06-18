@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+.indexPage{
+    position:relative;
+    overflow:hidden;
+
+}
+#chart2 {
+    width: 2vw;
+    height: 2vh;
+}
+.indexPage > .headRow {
+    width: 100%;
+    height: 182px;
+    position: relative;
+    border-radius: 10px;
+    background-color: #E0EBFF;
+    overflow: hidden;
+}
+    .indexPage > .headRow > .leftBox {
+        position: absolute;
+        left: 64px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 4;
+    }
+            .indexPage>.headRow>.leftBox>.title {
+                font-size: 36px;
+                font-style: normal;
+                font-weight: 600;
+                background: linear-gradient(118deg, #00E7CB 1.51%, #0075FF 81.2%);
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .indexPage>.headRow>.leftBox>.btn {
+                margin-top: 20px;
+                width: 88px;
+                height: 30px;
+                line-height: 30px; /* 150% */
+                color: #FFF;
+                text-align: center;
+                font-size: 12px;
+                font-style: normal;
+                font-weight: 400;
+                border-radius: 4px;
+                background: var(--4, linear-gradient(118deg, #3EC5AF 1.51%, #0080FF 81.2%));
+                /* 按钮投影-默认 */
+                box-shadow: 0px 2px 2px 0px rgba(0, 131, 255, 0.25);
+            }
+        .indexPage>.headRow>.headBg {
+            position: relative;
+            left: 28px;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .indexPage>.headRow>.headRightIcon1 {
+            position: absolute;
+            right: 209px;
+            top: 0;
+            width: 182px;
+            height: 182px;
+            flex-shrink: 0;
+            z-index: 3;
+        }
+        .indexPage>.headRow>.headRightIcon2 {
+            position: absolute;
+            right: 384px;
+            top: 68px;
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            z-index: 4;
+        }
+        .indexPage>.headRow>.headRightIcon3 {
+            position: absolute;
+            right: 154px;
+            top: 82px;
+            width: 63px;
+            height: 56px;
+            flex-shrink: 0;
+            z-index: 4;
+        }
+
+    .indexPage>.mainBox {
+        margin-top:12px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: center;
+        gap:10px;
+    }
+.mainBox > .leftBox {
+    width:780px;
+    height: 642px;
+    overflow:auto;
+    flex-shrink: 0;
+}
+    .mainBox > .rightBox {
+        width: 780px;
+        height: 500px;
+    }
+    .mainBox .cardBox {
+        position: relative;
+        overflow: auto;
+        border-radius: 10px;
+        background: #FFF;
+    }
+.usetimes {
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    padding: 20px;
+    min-height: 400px;
+    /*background-color: #f0f2f5;*/
+    min-height: 400px;
+}
+        .mainBox >.cardBox> .usetimes >.title  {
+            color: #303133;
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+        .mainBox >.rightBox >.cardBox>#main{
+            width: 43%;
+            height: 500px;
+        }
+        /*.mainBox .cardBox .title::before {
+            content: '';
+            margin-right:6px;
+            display: inline-block;
+            width: 5px;
+            height: 12px;
+            border-radius: 4px;
+            background: var(--4, linear-gradient(118deg, #3EC5AF 1.51%, #0080FF 81.2%));
+        }*/
+        .mainBox .cardBox .title .activeText {
+            position: relative;
+            color: #0083FF;
+        }
+            .mainBox .cardBox .title .activeText::before {
+                content: '';
+                display: inline-block;
+                position:absolute;
+                left:50%;
+                bottom:10px;
+                transform:translateX(-50%);
+                width: 50%;
+                height: 4px;
+                border-radius: 4px;
+                background: #0083FF;
+            }
+
+#main {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    width: 90%;
+    height: 580px;
+}
+
+.mainBox > .rightBox > .cardBox > #main {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: nowrap;
+    width: 90%;
+    height: 580px;
+}
+
+#rank {
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    padding: 20px;
+    background-color: #f0f2f5;
+    height: 93.8%;
+}
+
+h1 {
+    color: #303133;
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+.ranking-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: nowrap;
+}
+
+.ranking {
+    width: 40%;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+    .ranking:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+h2 {
+    color: #409eff;
+    font-size: 24px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ebeef5;
+    padding-bottom: 10px;
+}
+
+#ol {
+    padding-left: 0;
+}
+
+#li {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    transition: background-color 0.3s;
+}
+
+    #li:hover {
+        background-color: #e6f7ff;
+    }
+
+.rank {
+    font-weight: 500;
+    font-size: 20px;
+    color: #409eff;
+}
+
+.content {
+    flex-grow: 1;
+    text-align: left;
+    margin-left: 10px;
+    font-size: 18px;
+    color: #606266;
+}
+
+.usage {
+    font-size: 16px;
+    color: #909399;
+}

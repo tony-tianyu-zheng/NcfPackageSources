@@ -1,0 +1,85 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<IsPackable>false</IsPackable>
+		<IsTestProject>true</IsTestProject>
+		<Configurations>Debug;Release;Test;TemplateRelease</Configurations>
+
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="XncfBuilderTest\Domain\Models\DatabaseModel\PromptRangeSenparcEntities.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Remove="appsettings.json" />
+	  <None Remove="appsettings.test.json" />
+	  <None Remove="Domain\PromptPlugins\XncfBuilderPlugin\GenerateEntityClass\config.json" />
+	  <None Remove="Domain\PromptPlugins\XncfBuilderPlugin\GenerateEntityClass\skprompt.txt" />
+	  <None Remove="Domain\PromptPlugins\XncfBuilderPlugin\GenerateEntityDtoClass\config.json" />
+	  <None Remove="Domain\PromptPlugins\XncfBuilderPlugin\GenerateEntityDtoClass\skprompt.txt" />
+	  <None Remove="Domain\PromptPlugins\XncfBuilderPlugin\Pluralize\config.json" />
+	  <None Remove="Domain\PromptPlugins\XncfBuilderPlugin\Pluralize\skprompt.txt" />
+	  <None Remove="Domain\PromptPlugins\XncfBuilderPlugin\UpdateSenparcEntities\config.json" />
+	  <None Remove="Domain\PromptPlugins\XncfBuilderPlugin\UpdateSenparcEntities\skprompt.txt" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Content Include="appsettings.json">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="appsettings.test.json">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Domain\PromptPlugins\XncfBuilderPlugin\GenerateEntityClass\config.json">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	  </Content>
+	  <Content Include="Domain\PromptPlugins\XncfBuilderPlugin\GenerateEntityClass\skprompt.txt">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Domain\PromptPlugins\XncfBuilderPlugin\GenerateEntityDtoClass\config.json">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Domain\PromptPlugins\XncfBuilderPlugin\GenerateEntityDtoClass\skprompt.txt">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Domain\PromptPlugins\XncfBuilderPlugin\Pluralize\config.json">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Domain\PromptPlugins\XncfBuilderPlugin\Pluralize\skprompt.txt">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Domain\PromptPlugins\XncfBuilderPlugin\UpdateSenparcEntities\config.json">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Domain\PromptPlugins\XncfBuilderPlugin\UpdateSenparcEntities\skprompt.txt">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="XncfBuilderTest\Domain\Models\DatabaseModel\PromptRangeSenparcEntities.cs">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+		<PackageReference Include="MSTest.TestAdapter" Version="3.6.1" />
+		<PackageReference Include="MSTest.TestFramework" Version="3.6.1" />
+		<PackageReference Include="coverlet.collector" Version="6.0.4">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Basic\Senparc.Ncf.Core.Tests\Senparc.Ncf.Core.Tests.csproj" />
+		<ProjectReference Include="..\..\Basic\Senparc.Ncf.UnitTestExtension\Senparc.Ncf.UnitTestExtension.csproj" />
+		<ProjectReference Include="..\Senparc.Xncf.PromptRange\Senparc.Xncf.PromptRange.csproj" />
+	</ItemGroup>
+
+</Project>

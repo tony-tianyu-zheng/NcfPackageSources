@@ -1,0 +1,204 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Version>0.36.1-preview1</Version>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Senparc.Xncf.XncfBuilder</AssemblyName>
+    <RootNamespace>Senparc.Xncf.XncfBuilder</RootNamespace>
+    <GeneratePackageOnBuild Condition=" '$(Configuration)' == 'Release' ">true</GeneratePackageOnBuild>
+    <GeneratePackageOnBuild Condition=" '$(Configuration)' == 'TemplateRelease' ">true</GeneratePackageOnBuild>
+    <Description>Senparc.Xncf.XncfBuilder 快速生成 XNCF 模块基础程序代码</Description>
+    <Copyright>NeuCharFramework</Copyright>
+    <PackageTags>NeuCharFramework,NCF,Senparc.Xncf.XncfBuilder</PackageTags>
+    <Authors>NeuCharFramework</Authors>
+    <Owners>NeuCharFramework</Owners>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <Title>XNCF 模块生成器</Title>
+    <ProjectUrl>https://github.com/NeuCharFramework/NCF</ProjectUrl>
+    <PackageProjectUrl>https://github.com/NeuCharFramework/NcfPackageSources</PackageProjectUrl>
+    <PackageIcon>icon.jpg</PackageIcon>
+    <PackageReleaseNotes>
+			v0.1.0 创世
+			v0.8.127 使用 .NET Core 命令行创建模板，取代原有的 T4 模板
+			v0.13.3 添加 Oracle 数据库 Migration 支持
+			v0.13.4.1 添加 Oracle 数据库迁移代码
+			v0.13.6 更新 XncfBuilder，适配 .NET 7.0 CLI
+			v0.13.9 数据库 migration 命令中的路径添加引号，防止路径中出现空格
+			v0.13.10 XNCF Builder 自动记录上次填写的内容，并且首次自动探索 .sln 文件
+			V0.14.0 移除对 netstandard2.1 的编译，保留 netcoreapp3.1;net6.0
+			v0.15.0 集成 Senparc.Xncf.PromptRange 项目，使用 AI 自动生成项目
+			v0.16.0 优化 AI 生成过程，添加对 EntityClass、EntityDtoClass、SenparcEntities 的独立生成过程
+			v0.16.2.1024 升级至 1024 特别版，支持 2023.10.24 特别版 Senparc.Xncf.PromptRange
+			v0.17.0 优化 Add-Migration，支持自动选择 XNCF 项目
+			v0.17.1 优化 Add-Migration，支持自动扫描 *SenparcEntities.cs 文件
+			v0.18.0 优化 Add-Migration，可自动更新 Register.cs 版本号
+			v0.19.0 优化项目引用
+			v0.20.0 更新项目引用，支持 .NET 8.0
+			v0.21.0 集成 Senparc.Xncf.AIKernel，可以选择已配置的 AI 模型生成代码
+			v0.24.0 聚焦支持 .NET 8.0，XNCF 取消旧版本支持
+			v0.24.1 升级新版本 Senparc.AI（Senparc.Xncf.AIKernel）
+			[2024-08-06] v0.28.6.0-preview1 update Senparc.AI.Kernel
+			[2024-08-13] v0.29.0-preview1 优化 ServiceBase，提供 Mapping&lt;T&gt;(entity) 快捷方法；为 DynamicData 添加根据 Entity 类型自动创建表结构的功能
+			[2024-08-31] v0.30.0-preview1 PromptRange 支持 Markdown 输出格式展示
+			[2024-09-03] v0.30.1-preview1 PromptRange 结果提供“复制”功能
+			[2024-09-03] v0.30.2-preview1 PromptRange 结果提供“复制”功能
+			[2024-09-04] v0.30.3-preview1 PromptRange 完善结果显示样式，添加“复制”功能
+			[2024-09-07] v0.30.4-preview1 XncfBuilder 更新默认 Prompt
+			[2024-09-07] v0.30.4.1-preview1 更新 PromptRange 中代码自动生成的 Prompt
+			[2024-09-07] v0.30.4.2-preview1 PromptRange 优化输出格式
+			[2024-09-07] v0.30.4.3-preview1 PromptRange 修复自动初始化 Prompt 调用过程中的一个 bug
+			[2024-09-07] v0.30.4.4-preview1 更新 XNCF AI 代码生成逻辑
+			[2024-09-07] v0.30.5-preview1 更新 Senparc.AI 基础库，并在 XncfBuilder 使用 AI 生成代码时，优先使用已选中的模型。
+			[2024-09-07] v0.30.5.1-preview1 优化 XncfBuilder AI 代码生成过程中的 AI 模型选用
+			[2024-09-08] v0.30.5.2-preview1 优化 XncfBuilder AI 代码生成过程的模型选用
+			[2024-09-10] v0.30.6-preview1 升级缓存基础库
+			[2024-10-09] v0.30.8-preview1 升级基础库
+			[2024-10-16] v0.30.9-preview1 添加 Service 对 PagedList 对象快速 Mapping 到 DTO 对象的方法
+			[2024-11-04] v0.31.0-preview1 重构 PromptRange 界面；大幅提升树状 Prompt 检索性能（约20倍）
+			[2024-11-08] v0.31.1-preview1 升级 Senparc.AI
+			[2024-11-15] v0.32.0-preview1 使用新版本 AutoGen，升级 AgentsManager；解决 AgentsManager 中状态获取的异常
+			[2024-11-21] v0.33.2-preview1 更新 CO2NET 及缓存基础库
+			[2024-11-28] v0.33.3-preview1 update CO2NET, use new SenparcSetting with UseLowerCaseApiName property
+			[2024-12-27] v0.33.4-preview1 Add exception log for UseXncfModules() auto progress
+			[2025-01-09] v0.34.0-preview1 reconstruction XncfBuilder for generate XNCF
+			[2025-01-25] v0.34.3-preview1 Update Agents functions, support for function calling
+			[2025-01-28] v0.34.4-preview1 update Senparc.AI
+			[2025-02-06] v0.34.5-preview1 update NeuCharAI model update
+			[2025-04-29] v0.34.7-preview1 Update CO2NET and AIKernel
+			[2025-05-18] v0.34.8-preview1 Update Installation
+			[2025-05-20] v0.35.0-preview.1 Update AI powered XNCF Builder
+			[2025-05-21] v0.35.0-preview.2 Fix XNCF Builder Function display problem
+			[2025-05-22] v0.35.0-preview.3 XNCF Builder improve CMD command progress
+			[2025-05-22] v0.35.0-preview.3.1 XNCF Builder improve AI code generation
+			[2025-06-26] v0.35.2-preview.9 Finish new AI code generation template
+			[2025-06-27] v0.35.3-preview.9 Add dynamic XNCF Template dynamic generator
+			[2025-06-28] v0.35.3-preview.10 Add dynamic XNCF Template dynamic generator, support for dotnet CLI and Visual Studio together
+			[2025-11-01] update basic libraries, including Senparc.AI
+			[2026-01-07] v0.35.6-preview.1 Add NcfSourcePackage project path to DatabaseMigrationRequest loading method
+      [2026-04-24] Simplify FunctionRender request parameters and keep SelectionList UI metadata compatibility
+</PackageReleaseNotes>
+    <RepositoryUrl>https://github.com/NeuCharFramework/NcfPackageSources</RepositoryUrl>
+    <Configurations>Debug;Release;Test;TemplateRelease</Configurations>
+    <!-- Visual Studio 特定设置 -->
+    <DisableImplicitNuGetFallbackFolder>true</DisableImplicitNuGetFallbackFolder>
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
+    <!-- Source Generator 设置 -->
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <CompilerGeneratedFilesOutputPath>Generated</CompilerGeneratedFilesOutputPath>
+    <!-- Visual Studio Source Generator 兼容性设置 -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <RunAnalyzersDuringLiveAnalysis>true</RunAnalyzersDuringLiveAnalysis>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' OR '$(Configuration)'=='TemplateRelease'">
+    <OutputPath>..\..\..\BuildOutPut</OutputPath>
+    <DocumentationFile>..\..\..\BuildOutPut\Senparc.Xncf.XncfBuilder.XML</DocumentationFile>
+    <DefineConstants>$(DefineConstants);RELEASE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <!-- CI/Release 使用仓库内已检入的 Generated 文件，避免 Source Generator 在 Agent 上零输出 -->
+    <UseCheckedInXncfBuilderGeneratedCode>true</UseCheckedInXncfBuilderGeneratedCode>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="ACL\**" />
+    <Compile Remove="Generated\**" Condition="'$(UseCheckedInXncfBuilderGeneratedCode)' != 'true'" />
+    <EmbeddedResource Remove="ACL\**" />
+    <EmbeddedResource Remove="Generated\**" />
+    <None Remove="ACL\**" />
+    <None Remove="Generated\**" />
+    <!-- 排除生成的文件，避免重复编译 -->
+    <!-- 仅在 dotnet build 中排除物理文件，Visual Studio 中保留以确保兼容性 -->
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\icon.jpg" Pack="true" Visible="false" PackagePath="" />
+  </ItemGroup>
+  <!--<ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>-->
+  <ItemGroup>
+    <ProjectReference Condition=" '$(Configuration)' != 'Release' " Include="..\..\..\Basic\Senparc.Ncf.DatabasePlant\Senparc.Ncf.DatabasePlant.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--<PackageReference Include="Senparc.Ncf.XncfBase" Version="0.3.600.100-beta1" />-->
+    <ProjectReference Include="..\..\..\Basic\Senparc.Ncf.XncfBase\Senparc.Ncf.XncfBase.csproj" />
+    <ProjectReference Include="..\Senparc.Xncf.XncfBuilder.Abstractions\Senparc.Xncf.XncfBuilder.Abstractions.csproj" />
+    <ProjectReference Include="..\..\Senparc.Xncf.AIKernel\Senparc.Xncf.AIKernel.csproj" />
+    <ProjectReference Include="..\..\Senparc.Xncf.MCP\Senparc.Xncf.MCP.csproj" />
+    <ProjectReference Include="..\..\Senparc.Xncf.PromptRange\Senparc.Xncf.PromptRange.csproj" />
+    <ProjectReference Include="..\..\System\Senparc.Xncf.XncfModuleManager\[5950]Senparc.Xncf.XncfModuleManager.csproj" />
+    <PackageReference Include="System.CodeDom" Version="8.0.0" />
+  </ItemGroup>
+  <!--<ItemGroup>
+    <Service Include="{508349b6-6b84-4df5-91f0-309beebad82d}" />
+  </ItemGroup>-->
+  <!-- 由于 Npgsql 生成代码有依赖，因此此处暂时引用 -->
+  <ItemGroup>
+    <PackageReference Include="Oracle.EntityFrameworkCore" Version="8.23.60" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.10" />
+  </ItemGroup>
+  <!-- 代码模板自动生成 -->
+  <ItemGroup>
+    <AdditionalFiles Include="Request.cs" />
+    <AdditionalFiles Include="generation-config.json" />
+    <!--后端模板（优先使用仓库内 template1，NcfSimulatedSite 为兼容回退）-->
+    <AdditionalFiles Include="../Senparc.Xncf.XncfBuilder.Template/templates/template1/Domain/Models/DatabaseModel/Template_XncfNameSenparcEntities.cs" Condition="Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/Domain/Models/DatabaseModel/Template_XncfNameSenparcEntities.cs')" />
+    <AdditionalFiles Include="../Senparc.Xncf.XncfBuilder.Template/templates/template1/Domain/Models/DatabaseModel/Color.cs" Condition="Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/Domain/Models/DatabaseModel/Color.cs')" />
+    <AdditionalFiles Include="../Senparc.Xncf.XncfBuilder.Template/templates/template1/Domain/Models/DatabaseModel/Dto/ColorDto.cs" Condition="Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/Domain/Models/DatabaseModel/Dto/ColorDto.cs')" />
+    <AdditionalFiles Include="../Senparc.Xncf.XncfBuilder.Template/templates/template1/Domain/Services/ColorService.cs" Condition="Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/Domain/Services/ColorService.cs')" />
+    <AdditionalFiles Include="../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/Domain/Models/DatabaseModel/Template_XncfNameSenparcEntities.cs" Condition="!Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/Domain/Models/DatabaseModel/Template_XncfNameSenparcEntities.cs') AND Exists('../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/Domain/Models/DatabaseModel/Template_XncfNameSenparcEntities.cs')" />
+    <AdditionalFiles Include="../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/Domain/Models/DatabaseModel/Color.cs" Condition="!Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/Domain/Models/DatabaseModel/Color.cs') AND Exists('../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/Domain/Models/DatabaseModel/Color.cs')" />
+    <AdditionalFiles Include="../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/Domain/Models/DatabaseModel/Dto/ColorDto.cs" Condition="!Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/Domain/Models/DatabaseModel/Dto/ColorDto.cs') AND Exists('../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/Domain/Models/DatabaseModel/Dto/ColorDto.cs')" />
+    <AdditionalFiles Include="../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/Domain/Services/ColorService.cs" Condition="!Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/Domain/Services/ColorService.cs') AND Exists('../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/Domain/Services/ColorService.cs')" />
+    <!--前端模板-->
+    <AdditionalFiles Include="../Senparc.Xncf.XncfBuilder.Template/templates/template1/Areas/Admin/Pages/Template_XncfName/DatabaseSampleIndex.cshtml" Condition="Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/Areas/Admin/Pages/Template_XncfName/DatabaseSampleIndex.cshtml')" />
+    <AdditionalFiles Include="../Senparc.Xncf.XncfBuilder.Template/templates/template1/Areas/Admin/Pages/Template_XncfName/DatabaseSampleIndex.cshtml.cs" Condition="Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/Areas/Admin/Pages/Template_XncfName/DatabaseSampleIndex.cshtml.cs')" />
+    <AdditionalFiles Include="../Senparc.Xncf.XncfBuilder.Template/templates/template1/wwwroot/js/Admin/Template_XncfName/databaseSampleIndex.js" Condition="Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/wwwroot/js/Admin/Template_XncfName/databaseSampleIndex.js')" />
+    <AdditionalFiles Include="../Senparc.Xncf.XncfBuilder.Template/templates/template1/wwwroot/css/Admin/Template_XncfName/databaseSampleIndex.css" Condition="Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/wwwroot/css/Admin/Template_XncfName/databaseSampleIndex.css')" />
+    <AdditionalFiles Include="../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/Areas/Admin/Pages/Template_XncfName/DatabaseSampleIndex.cshtml" Condition="!Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/Areas/Admin/Pages/Template_XncfName/DatabaseSampleIndex.cshtml') AND Exists('../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/Areas/Admin/Pages/Template_XncfName/DatabaseSampleIndex.cshtml')" />
+    <AdditionalFiles Include="../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/Areas/Admin/Pages/Template_XncfName/DatabaseSampleIndex.cshtml.cs" Condition="!Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/Areas/Admin/Pages/Template_XncfName/DatabaseSampleIndex.cshtml.cs') AND Exists('../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/Areas/Admin/Pages/Template_XncfName/DatabaseSampleIndex.cshtml.cs')" />
+    <AdditionalFiles Include="../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/wwwroot/js/Admin/Template_XncfName/databaseSampleIndex.js" Condition="!Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/wwwroot/js/Admin/Template_XncfName/databaseSampleIndex.js') AND Exists('../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/wwwroot/js/Admin/Template_XncfName/databaseSampleIndex.js')" />
+    <AdditionalFiles Include="../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/wwwroot/css/Admin/Template_XncfName/databaseSampleIndex.css" Condition="!Exists('../Senparc.Xncf.XncfBuilder.Template/templates/template1/wwwroot/css/Admin/Template_XncfName/databaseSampleIndex.css') AND Exists('../../../../tools/NcfSimulatedSite/Template_OrgName.Xncf.Template_XncfName/wwwroot/css/Admin/Template_XncfName/databaseSampleIndex.css')" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseCheckedInXncfBuilderGeneratedCode)' != 'true'">
+    <!-- Source Generator 引用 - 混合方式确保在所有环境下都工作 -->
+    <!--<ProjectReference Include="../Senparc.Xncf.XncfBuilder.DynamicContentGenerator/Senparc.Xncf.XncfBuilder.DynamicContentGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" Condition="'$(BuildingInsideVisualStudio)' != 'true'" />-->
+    <ProjectReference Include="../Senparc.Xncf.XncfBuilder.DynamicContentGenerator/Senparc.Xncf.XncfBuilder.DynamicContentGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <!-- Visual Studio 使用 DLL 引用确保稳定性 -->
+    <Analyzer Condition="'$(BuildingInsideVisualStudio)' == 'true' and '$(Configuration)' == 'Release'" Include="../Senparc.Xncf.XncfBuilder.DynamicContentGenerator/bin/Release/netstandard2.0/Senparc.Xncf.XncfBuilder.DynamicContentGenerator.dll" />
+    <Analyzer Condition="'$(BuildingInsideVisualStudio)' == 'true' and '$(Configuration)' == 'Debug'" Include="../Senparc.Xncf.XncfBuilder.DynamicContentGenerator/bin/Debug/netstandard2.0/Senparc.Xncf.XncfBuilder.DynamicContentGenerator.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 
+      核心配置：从编译输入中排除磁盘上的生成文件。
+      这样编译器只会使用 Generator 注入内存的那一份，
+      从而解决“二义性”报错，同时保留磁盘文件供你参考。
+    -->
+    <!--<Compile Remove="$(CompilerGeneratedFilesOutputPath)/**/*.cs" />-->
+  </ItemGroup>
+  <!-- 清理生成的文件 -->
+  <!--<Target Name="CleanGeneratedFiles" BeforeTargets="Clean">
+    <ItemGroup>
+      <GeneratedFiles Include="Generated/**/*.*" />
+      <GeneratedFiles Include="obj/**/generated/**/*.*" />
+    </ItemGroup>
+    <Delete Files="@(GeneratedFiles)" />
+    <RemoveDir Directories="Generated" Condition="Exists('Generated')" />
+  </Target>-->
+  <!-- 确保 Visual Studio 中 Source Generator 项目先被构建 -->
+  <!--<Target Name="EnsureSourceGeneratorBuilt" BeforeTargets="BeforeBuild" Condition="'$(BuildingInsideVisualStudio)' == 'true'">
+    <Message Text="为 Visual Studio 构建 Source Generator 项目..." Importance="normal" />
+    <MSBuild Projects="../Senparc.Xncf.XncfBuilder.DynamicContentGenerator/Senparc.Xncf.XncfBuilder.DynamicContentGenerator.csproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=$(Platform)" />
+  </Target>-->
+  <!-- 刷新 Source Generator 触发器 -->
+  <!--<Target Name="RefreshSourceGenerator" BeforeTargets="Build">
+    <Message Text="刷新 Source Generator..." Importance="normal" />
+    <Touch Files="@(AdditionalFiles)" AlwaysCreate="false" />
+  </Target>-->
+</Project>

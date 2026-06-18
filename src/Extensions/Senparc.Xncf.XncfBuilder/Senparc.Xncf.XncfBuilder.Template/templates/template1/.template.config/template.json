@@ -1,0 +1,209 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Jeffrey",
+  "classifications": [ "NCF", "XNCF" ],
+  "name": "Custom XNCF Module Template",
+  "identity": "XncfBuilder.Template",
+  "groupIdentity": "Custom XNCF",
+  "shortName": "XNCF",
+  "description": "Template for XNCF Builder.",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "preferNameDirectory": true,
+  //"constraints": {
+  //  "sdk-only": {
+  //    "type": "host",
+  //    "args": [
+  //      {
+  //        "hostname": "dotnetcli",
+  //        "version": "[6.0.100, )"
+  //      }
+  //    ]
+  //  }
+  //},
+  "symbols": {
+    "TargetFramework": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "<TargetFramework> value",
+      "fileRename": "Template_TargetFramework",
+      "replaces": "Template_TargetFramework",
+      "isRequired": true,
+      "defaultValue": "netstandard2.1"
+    },
+    "Sample": {
+      "type": "parameter",
+      "dataType": "bool",
+      "defaultValue": "false"
+    },
+    "Web": {
+      "type": "parameter",
+      "dataType": "bool",
+      "defaultValue": "false"
+    },
+    "Function": {
+      "type": "parameter",
+      "dataType": "bool",
+      "defaultValue": "false"
+    },
+    "Database": {
+      "type": "parameter",
+      "dataType": "bool",
+      "defaultValue": "false"
+    },
+    "UseWebApi": {
+      "type": "parameter",
+      "dataType": "bool",
+      "defaultValue": "false"
+    },
+    "IntegrationToNcf": {
+      "type": "parameter",
+      "dataType": "bool",
+      "defaultValue": "true"
+    },
+    //Replace file name and content
+    "XncfName": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "XNCF Module's name",
+      "fileRename": "Template_XncfName",
+      "replaces": "Template_XncfName",
+      "isRequired": true,
+      "defaultValue": "MyXncf"
+    },
+    "OrgName": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "XNCF Module's Organization Name",
+      "fileRename": "Template_OrgName",
+      "replaces": "Template_OrgName",
+      "isRequired": true,
+      "defaultValue": "MyOrg"
+    },
+    "Version": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "XNCF Module's Version, like. 0.1, 0,2-alpha",
+      "fileRename": "Template_Version",
+      "replaces": "Template_Version",
+      "isRequired": false,
+      "defaultValue": "0.1"
+    },
+    "MenuName": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "XNCF Module's Menu Name",
+      "fileRename": "Template_MenuName",
+      "replaces": "Template_MenuName",
+      "isRequired": false,
+      "defaultValue": "MyProject"
+    },
+    "Icon": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "XNCF Module's Icon name",
+      "fileRename": "Template_Icon",
+      "replaces": "Template_Icon",
+      "isRequired": false,
+      "defaultValue": "fa fa-star"
+    },
+    "Description": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "XNCF Module's Description",
+      "fileRename": "Template_Description",
+      "replaces": "Template_Description",
+      "isRequired": false,
+      "defaultValue": "Project's Description"
+    },
+    "Guid": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "XNCF Module's Unique Guid",
+      "fileRename": "Template_Guid",
+      "replaces": "Template_Guid",
+      "isRequired": true,
+      "defaultValue": "WrongGuid"
+    },
+    "XncfBaseVersion": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "Senparc.Ncf.XncfBase package version",
+      "fileRename": "Template_XncfBase_Version",
+      "replaces": "Template_XncfBase_Version",
+      "isRequired": true,
+      "defaultValue": "0.11.4-beta8"
+    },
+    "NcfAreaBaseVersion": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "Senparc.Ncf.AreaBase package version",
+      "fileRename": "Template_NcfAreaBase_Version",
+      "replaces": "Template_NcfAreaBase_Version",
+      "isRequired": true,
+      "defaultValue": "0.11.4-beta8"
+    }
+  },
+  "sourceName": "Template_OrgName.Xncf.Template_XncfName",
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "condition": "(!Sample)", /* 不使用 Sample */
+          "exclude": [
+            "Areas/Admin/Pages/Template_XncfName/DatabaseSample.cshtml",
+            "Areas/Admin/Pages/Template_XncfName/DatabaseSample.cshtml.cs",
+            "Areas/Admin/Pages/Template_XncfName/DatabaseSampleIndex.cshtml",
+            "Areas/Admin/Pages/Template_XncfName/DatabaseSampleIndex.cshtml.cs",
+            "Domain/Models/DatabaseModel/Dto/ColorDto.cs",
+            "Domain/Models/DatabaseModel/Dto/ColorRequestDto.cs",
+            "Services/**"
+          ]
+        },
+        {
+          "condition": "(!Function)", /* 不使用 Function 演示 */
+          "exclude": [
+            "OHS/Local/AppService/MyFuctionAppService.cs",
+            "OHS/Local/PL/MyFunctionRequest.cs"
+          ]
+        },
+        {
+          "condition": "(!Web && !Sample)", /* 不包含任何 Web 或者 Sample */
+          "exclude": [
+            "Register.Area.cs",
+            "Areas/**"
+          ]
+        },
+        {
+          "condition": "(!Database && !Sample)", /* 不包含任何数据库或者 Sample */
+          "exclude": [
+            "Register.Database.cs",
+            "Domain/Models/**",
+            "Domain/Migrations/**",
+            "Domain/Services/**",
+            "OHS/Local/AppService/ColorAppService.cs",
+            "OHS/Local/PL/ColorResponse.cs"
+          ]
+        },
+        {
+          "condition": "(!UseWebApi)", /* 不使用 WebAPI */
+          "exclude": [
+            "OHS/Local/AppService/ApiAppService.cs",
+            "OHS/Local/PL/ApiRequest.cs"
+          ]
+        }
+      ]
+    }
+  ],
+  "exclude": [
+    "**/bin",
+    "**/bower_components",
+    "**/jspm_packages",
+    "**/node_modules",
+    "**/obj",
+    "**/platforms",
+    "**/SenparcTraceLog"
+  ]
+}

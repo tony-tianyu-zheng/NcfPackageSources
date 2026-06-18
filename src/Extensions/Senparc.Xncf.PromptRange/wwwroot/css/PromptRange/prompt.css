@@ -1,0 +1,3201 @@
+.tipsRow {
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: red;
+    text-align: left;
+}
+
+.my-slider {
+    .my-slider__tooltip
+
+{
+    text-align: left;
+    .my-slider__tooltip-wrapper
+
+{
+    transform: translateX(-50%);
+    top: -50%;
+}
+
+}
+}
+
+/* 导出plugin操作按钮区域 */
+.plugin-export-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 12px;
+    background-color: #f5f7fa;
+    border-radius: 6px;
+    border: 1px solid #e4e7ed;
+}
+
+.plugin-export-actions .action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.plugin-export-actions .action-buttons .el-button {
+    margin: 0 !important;
+}
+
+.plugin-export-actions .el-divider--vertical {
+    height: 20px;
+    margin: 0 4px;
+}
+
+.plugin-export-actions .selection-count {
+    display: flex;
+    align-items: center;
+}
+
+.plugin-export-actions .selection-count strong {
+    color: #409eff;
+    font-size: 16px;
+    margin: 0 2px;
+}
+
+/* 导出plugin树形选择器 */
+.expectedPluginTreeBox {
+    width: 100%;
+    max-height: 60vh;
+    overflow: hidden;
+    overflow-y: auto;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    padding: 10px;
+    background-color: #fff;
+}
+
+.expectedPluginTreeBox .el-tree {
+    background-color: transparent;
+}
+
+/* 树节点悬停效果 */
+.expectedPluginTreeBox .el-tree-node:hover > .el-tree-node__content {
+    background-color: #f5f7fa;
+}
+
+/* 树节点选中效果 */
+.expectedPluginTreeBox .el-tree-node.is-current > .el-tree-node__content {
+    background-color: #e6f7ff;
+}
+
+.tacticalFormBox .el-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 20px 30px;
+    width: 100%;
+}
+
+    .tacticalFormBox .el-radio-group .el-radio {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        justify-content: flex-start;
+        min-width: 200px;
+        max-width: 280px;
+        padding: 10px 14px;
+        margin-right: 0;
+        box-sizing: border-box;
+    }
+.d-f-startr-start-title{
+    font-weight: 500;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    width: 100%;
+}
+.d-f-startr-start-nowrap {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+    margin-top: 7px;
+}
+.d-f-startr-start-img{
+    width:200px;
+    height:200px;
+    border:1px solid black;
+}
+.d-c-startr-start-nowrap {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 5px;
+}
+
+.deleteIcon {
+    /*position: absolute;
+                right: 0;
+                top: 34%;
+                transform: translateY(-50%);*/
+    color: red;
+    cursor: pointer;
+}
+
+.el-upload-dragger {
+    width: 100%;
+    min-width: 360px;
+}
+
+.tipsRow::before {
+    content: '*';
+    font-size: 12px;
+    color: red;
+}
+
+.imgIcon {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.titleContent {
+    white-space: nowrap;
+    box-sizing: border-box;
+    color: #333;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 22px; /*22px*/
+}
+
+.selectRow {
+    width: 100%;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.justify-content-between {
+    justify-content: space-between;
+}
+
+.justify-content-center {
+    justify-content: center;
+}
+
+.align-flex-end {
+    align-items: flex-end;
+    flex-direction: column;
+    flex-wrap: nowrap;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.el-dropdown .el-button-group {
+    display: flex !important;
+}
+
+.warnRow {
+    color: #f00;
+}
+
+.targetShootBtnRow {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+}
+
+.promptLoaderBox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99999;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading,
+.loading > div {
+    position: relative;
+    box-sizing: border-box;
+}
+
+.loading {
+    display: block;
+    font-size: 0;
+    color: #1e80ff;
+}
+
+    .loading.la-dark {
+        color: #1e80ff;
+    }
+
+    .loading > div {
+        display: inline-block;
+        float: none;
+        background-color: #1e80ff;
+        border: 0 solid #1e80ff;
+    }
+
+.loading {
+    width: 42px;
+    height: 32px;
+}
+
+    .loading > div:nth-child(1) {
+        position: absolute;
+        bottom: 32%;
+        left: 18%;
+        width: 14px;
+        height: 14px;
+        border-radius: 100%;
+        transform-origin: center bottom;
+        animation: ball-climbing-dot-jump 0.6s ease-in-out infinite;
+    }
+
+    .loading > div:not(:nth-child(1)) {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 14px;
+        height: 2px;
+        border-radius: 0;
+        transform: translate(60%, 0);
+        animation: ball-climbing-dot-steps 1.8s linear infinite;
+    }
+
+        .loading > div:not(:nth-child(1)):nth-child(2) {
+            animation-delay: 0ms;
+        }
+
+        .loading > div:not(:nth-child(1)):nth-child(3) {
+            animation-delay: -600ms;
+        }
+
+        .loading > div:not(:nth-child(1)):nth-child(4) {
+            animation-delay: -1200ms;
+        }
+
+@keyframes ball-climbing-dot-jump {
+    0% {
+        transform: scale(1, 0.7);
+    }
+
+    20% {
+        transform: scale(0.7, 1.2);
+    }
+
+    40% {
+        transform: scale(1, 1);
+    }
+
+    50% {
+        bottom: 125%;
+    }
+
+    46% {
+        transform: scale(1, 1);
+    }
+
+    80% {
+        transform: scale(0.7, 1.2);
+    }
+
+    90% {
+        transform: scale(0.7, 1.2);
+    }
+
+    100% {
+        transform: scale(1, 0.7);
+    }
+}
+
+@keyframes ball-climbing-dot-steps {
+    0% {
+        top: 0;
+        right: 0;
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 100%;
+        right: 100%;
+        opacity: 0;
+    }
+}
+
+.text-center {
+    text-align: center;
+}
+
+.prompt-mask {
+    display: flex;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    align-items: center;
+    justify-content: center;
+    z-index: 1200;
+}
+
+.promptPage {
+    /*padding: 15px;*/
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    /*align-items:flex-start;*/
+    justify-content: flex-start;
+    gap: 0px; /* 移除gap，因为已经有8px的分隔条 */
+    position: relative;
+    box-sizing: border-box;
+    height: calc(100vh - 150px); /* 使用视口高度，减去头部导航高度 */
+    min-width: 1200px; /* 确保有最小宽度，小于此宽度会出现横向滚动条 */
+    overflow-x: auto; /* 允许横向滚动，不隐藏内容 */
+    overflow-y: hidden;
+    /*min-width: 1240px;
+    overflow: auto;
+    border-radius: 10px;
+    background-color: #FFF;
+    */
+}
+    /*空数据*/
+    .promptPage .emptyDataArea {
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #666;
+        font-size: 14px;
+    }
+    
+    /* promptPage 横向滚动条样式 */
+    .promptPage::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .promptPage::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+
+    .promptPage::-webkit-scrollbar-thumb {
+        background: #DCDFE6;
+        border-radius: 4px;
+    }
+
+    .promptPage::-webkit-scrollbar-thumb:hover {
+        background: #888;
+    }
+    /*tabs*/
+    .promptPage .tabsArea {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 20px;
+        box-sizing: border-box;
+    }
+
+        .promptPage .tabsArea > .tabsAreaItem {
+            padding: 5px 0px;
+            position: relative;
+            color: #333;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: normal;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        .promptPage .tabsArea > .activeTabsItem {
+            color: #0083FF;
+        }
+
+            .promptPage .tabsArea > .activeTabsItem::before {
+                content: '';
+                display: inline-block;
+                position: absolute;
+                left: 50%;
+                bottom: -5px;
+                transform: translateX(-50%);
+                width: 50%;
+                height: 3px;
+                border-radius: 4px;
+                background-color: #0083FF;
+            }
+
+
+    /*卡片*/
+    .promptPage .boxCard {
+        padding: 10px;
+        overflow: hidden;
+        position: relative;
+        box-sizing: border-box;
+        border-radius: 3px;
+        background-color: #FFF;
+    }
+
+
+
+    /*标题行*/
+    .promptPage .titleRow {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        box-sizing: border-box;
+        height:35px;
+    }
+
+        .promptPage .titleRow > .titleRow_leftBox {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 5px;
+            box-sizing: border-box;
+        }
+
+            .promptPage .titleRow > .titleRow_leftBox > .imgIcon {
+                flex-shrink: 0;
+                width: 14px;
+                height: 14px;
+            }
+
+            .promptPage .titleRow > .titleRow_leftBox > .requirIcon {
+                color: #F5232D;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+            }
+
+            .promptPage .titleRow > .titleRow_leftBox > .titleContent {
+                box-sizing: border-box;
+                color: #333;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 22px; /*22px*/
+            }
+
+        .promptPage .titleRow > .titleRow_rightBox {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .promptPage .titleRow > .titleRow_rightBox > .icon {
+                transition: transform 0.3s ease-in-out;
+                cursor: pointer;
+                user-select: none;
+            }
+
+            .promptPage .titleRow > .titleRow_rightBox > .rotate {
+                transform: rotate(180deg);
+            }
+
+
+
+    /*左侧模块*/
+    .promptPage > .promptPage_leftArea {
+        flex-shrink: 0;
+        flex-grow: 0;
+        width: 360px; /* 默认宽度，会被Vue的style覆盖 */
+        max-width: 600px; /* 允许用户拖动到更宽 */
+        min-width: 280px;
+        display: flex;
+        flex-wrap: nowrap;
+        flex-direction: column;
+        gap: 12px;
+        transition: width 0.1s ease-out; /* 拖动时的平滑过渡 */
+        position: relative;
+        overflow: hidden;
+    }
+
+    .promptPage > .promptPage_leftAreaHide {
+        width: 0px !important;
+        max-width: 0px !important;
+        min-width: 0px !important;
+        opacity: 0;
+        gap: 0px;
+    }
+/*左侧模块 配置区域\输入prompt区域*/
+.promptPage_leftArea > .configurineArea, .promptPage_leftArea > .inputPromptArea {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    flex: 1;
+    flex-wrap: nowrap;
+    gap: 5px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+/*左侧模块 配置 行 区域*/
+.promptPage_leftArea .configurineAreaItem {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    /*gap: 10px;*/
+}
+
+    /* 左侧按钮组紧凑布局 */
+    .promptPage_leftArea .configurineAreaItem .d-flex > div > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+    }
+
+    .promptPage_leftArea .configurineAreaItem .el-button--mini {
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+    /*左侧模块 配置 下拉选择 区域*/
+    .promptPage_leftArea .configurineAreaItem > .selectRow {
+        width: 100%;
+    }
+
+/*左侧模块 配置 参数 内容 区域*/
+.promptPage_leftArea .paramBox > .paramBox_contentBox {
+    max-height: 700px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 10px 4%;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+}
+/*模型参数 展开折叠 设置*/
+.promptPage_leftArea .paramBox > .paramBox_contentBoxCollapse {
+    max-height: 0 !important;
+}
+
+.promptPage_leftArea .paramBox > .paramBox_contentBox > .paramBox_contentBox_item {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 20px;
+    margin-top:20px;
+
+}
+
+    .promptPage_leftArea .paramBox > .paramBox_contentBox > .paramBox_contentBox_item > .lableRow {
+        flex-shrink: 0;
+        width: 130px;
+    }
+
+        .promptPage_leftArea .paramBox > .paramBox_contentBox > .paramBox_contentBox_item > .lableRow > .lableBtn {
+            display: inline-block;
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #DCDFE6;
+            background: #FFF;
+            color: #333;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+        }
+
+    .promptPage_leftArea .paramBox > .paramBox_contentBox > .paramBox_contentBox_item > .inputBox {
+        flex-shrink: 0;
+        width: 45px;
+        /*padding: 0 5px;
+                height: 30px;
+                outline: none;
+                border-radius: 5px;
+                border: 1px solid #DCDFE6;
+                background: #FFF;*/
+    }
+
+        .promptPage_leftArea .paramBox > .paramBox_contentBox > .paramBox_contentBox_item > .inputBox .el-input__inner {
+            padding: 0 5px;
+            height: 30px;
+            line-height: 30px;
+        }
+
+    .promptPage_leftArea .paramBox > .paramBox_contentBox > .paramBox_contentBox_item > .sliderBox {
+        flex: 1;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 10px;
+        color: #333;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+    }
+
+        .promptPage_leftArea .paramBox > .paramBox_contentBox > .paramBox_contentBox_item > .sliderBox > .slider {
+            flex: auto;
+            min-width: 60px;
+        }
+
+            .promptPage_leftArea .paramBox > .paramBox_contentBox > .paramBox_contentBox_item > .sliderBox > .slider .el-slider__button-wrapper {
+                top: 50%;
+                transform: translate(-50%,-50%);
+            }
+
+            .promptPage_leftArea .paramBox > .paramBox_contentBox > .paramBox_contentBox_item > .sliderBox > .slider .el-slider__button {
+                width: 2px !important;
+                border-radius: 4px !important;
+            }
+
+            .promptPage_leftArea .paramBox > .paramBox_contentBox > .paramBox_contentBox_item > .sliderBox > .slider .el-slider__bar {
+                height: 18px;
+                background: linear-gradient(118deg, #3EC5AF 1.51%, #0080FF 81.2%);
+            }
+
+            .promptPage_leftArea .paramBox > .paramBox_contentBox > .paramBox_contentBox_item > .sliderBox > .slider .el-slider__runway {
+                height: 18px;
+                margin: 0;
+            }
+/*输入prompt盒子*/
+.entertarget > .promptContetnPmroparaBox {
+    display: flex;
+    flex-direction: column; /* 改为纵向布局 */
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    height: 100%;
+    flex: 1;
+    gap: 10px;
+}
+
+    .entertarget > .promptContetnPmroparaBox > .leftItemBox {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        gap: 10px;
+    }
+
+    .entertarget > .promptContetnPmroparaBox > .leftItemBox > .titleRow {
+        flex-shrink: 0;
+    }
+
+    .entertarget > .promptContetnPmroparaBox > .leftItemBox > .promptContentBox {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    /* 请求参数区域 - 在Prompt输入框下方 */
+    .entertarget > .promptContetnPmroparaBox > .leftItemBox > .promptParamSection {
+        flex-shrink: 0;
+        max-height: 300px;
+        overflow: hidden;
+        transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        opacity: 1;
+    }
+
+    .entertarget > .promptContetnPmroparaBox > .leftItemBox > .paramSectionHide {
+        max-height: 0 !important;
+        opacity: 0;
+        overflow: hidden;
+    }
+    /*输入prompt输入框盒子 内容*/
+    .entertarget > .promptContetnPmroparaBox .promptContentBox {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 10px;
+        flex: 1;
+        min-height: 0;
+    }
+
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .promptInput {
+            flex: 1;
+            /* 移除 display: flex 和 flex-direction: column，因为它们会导致 contenteditable 内部的 inline 元素（如 var-highlight span）垂直排列 */
+            /* display: flex; */
+            /* flex-direction: column; */
+            min-height: 0;
+        }
+
+        .entertarget > .promptContetnPmroparaBox .promptContentBox .promptInput .el-textarea {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .entertarget > .promptContetnPmroparaBox .promptContentBox .promptInput .el-textarea__inner {
+            color: #333;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            flex: 1;
+            min-height: 300px;
+            height: 100%;
+            resize: none;
+        }
+
+        /* contenteditable富文本编辑器 */
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-rich-editor {
+            flex: 1;
+            min-height: 300px;
+            padding: 5px 15px;
+            border: 1px solid #DCDFE6;
+            border-radius: 4px;
+            background: #FFF;
+            color: #333;
+            font-size: 14px;
+            font-family: inherit;
+            line-height: 1.5;
+            overflow-y: auto;
+            overflow-x: hidden;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            outline: none;
+        }
+
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-rich-editor:focus {
+            border-color: #409eff;
+        }
+
+        /* placeholder效果 */
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-rich-editor:empty:before {
+            content: attr(data-placeholder);
+            color: #C0C4CC;
+        }
+
+        /* 高亮变量样式 - 强制内联显示 */
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-rich-editor .var-highlight {
+            display: inline !important;
+            background: rgba(255, 235, 59, 0.3);
+            border-radius: 2px;
+            padding: 0 2px !important;
+            margin: 0 !important;
+            border: none !important;
+            line-height: inherit !important;
+            /* 使用 normal 而不是 nowrap，这样可以完全覆盖父元素的 pre-wrap，忽略空白字符 */
+            white-space: normal !important;
+            vertical-align: baseline !important;
+            float: none !important;
+            clear: none !important;
+            position: static !important;
+            width: auto !important;
+            height: auto !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            /* 确保 span 标签前后没有空白导致的换行 */
+            word-spacing: 0 !important;
+            letter-spacing: normal !important;
+            /* 防止因为空白字符导致的换行 */
+            unicode-bidi: embed !important;
+            /* 确保内容不会换行 */
+            word-break: keep-all !important;
+            overflow-wrap: normal !important;
+        }
+        
+        /* 确保 var-highlight span 前后的空白文本节点不会导致换行 */
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-rich-editor .var-highlight::before,
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-rich-editor .var-highlight::after {
+            content: none !important;
+            display: none !important;
+        }
+
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-rich-editor .var-highlight.defined {
+            background: rgba(76, 175, 80, 0.2) !important;
+            color: inherit !important;
+        }
+
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-rich-editor .var-highlight.undefined {
+            background: rgba(255, 152, 0, 0.2) !important;
+            color: inherit !important;
+        }
+        
+        /* 确保编辑器内的br正常工作 */
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-rich-editor br {
+            display: block;
+            content: "";
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 变量提示卡片 */
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-variables-hint {
+            flex-shrink: 0;
+            padding: 8px 12px;
+            background: #f5f7fa;
+            border: 1px solid #e4e7ed;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: -5px;
+        }
+
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-variables-hint .hint-title {
+            color: #606266;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-variables-hint .hint-title i {
+            margin-right: 4px;
+        }
+
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-variables-hint .variables-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-variables-hint .variable-tag {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+        }
+
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .prompt-variables-hint .variable-tag i {
+            margin-left: 4px;
+        }
+
+        .entertarget > .promptContetnPmroparaBox .promptContentBox > .remarkRow {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: flex-end;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+            .entertarget > .promptContetnPmroparaBox .promptContentBox > .remarkRow > .operationBox {
+                display: flex;
+                flex-direction: column;
+                flex-wrap: nowrap;
+                /*align-items:flex-end;*/
+                gap: 5px;
+            }
+
+                .entertarget > .promptContetnPmroparaBox .promptContentBox > .remarkRow > .operationBox .numsOfResultsBox {
+                    white-space: nowrap;
+                    padding: 7px 10px;
+                    background: #FFF;
+                    border: 1px solid #DCDFE6;
+                    border-radius: 3px;
+                    font-size: 12px;
+                    cursor: pointer;
+                }
+
+                    .entertarget > .promptContetnPmroparaBox .promptContentBox > .remarkRow > .operationBox .numsOfResultsBox .numVal {
+                        display: inline-block;
+                        width: 20px;
+                        text-align: left;
+                    }
+
+            .entertarget > .promptContetnPmroparaBox .promptContentBox > .remarkRow > .remarkInputBox {
+                position: relative;
+            }
+
+                .entertarget > .promptContetnPmroparaBox .promptContentBox > .remarkRow > .remarkInputBox .el-textarea__inner {
+                    padding: 5px 15px 5px 55px;
+                    color: #333;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: normal;
+                }
+
+                .entertarget > .promptContetnPmroparaBox .promptContentBox > .remarkRow > .remarkInputBox::before {
+                    content: '备注:';
+                    position: absolute;
+                    left: 15px;
+                    top: 5px;
+                    color: #333;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 400;
+                }
+
+
+    /*输入Prompt请求参数盒子 promptPmroparaBox */
+    .entertarget .promptPmroparaBox {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 10px;
+        border-radius: 4px;
+        border: 1px solid #DCDFE6;
+        background-color: #f9f9f9;
+        overflow-y: auto;
+        max-height: 260px;
+    }
+
+        .entertarget .promptPmroparaBox .formItem {
+            padding-right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 20px;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+
+        .entertarget .promptPmroparaBox .addVariableRow {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .entertarget .promptPmroparaBox .footerBtnRow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+    /* 请求参数区域的标题行 */
+    .entertarget .promptParamSection > .titleRow {
+        flex-shrink: 0;
+        margin-bottom: 8px;
+    }
+
+    /* 请求参数盒子的滚动条样式 */
+    .entertarget .promptPmroparaBox::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .entertarget .promptPmroparaBox::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .entertarget .promptPmroparaBox::-webkit-scrollbar-thumb {
+        background: #DCDFE6;
+        border-radius: 3px;
+    }
+
+    .entertarget .promptPmroparaBox::-webkit-scrollbar-thumb:hover {
+        background: #888;
+    }
+/*中间模块 - 输入Prompt*/
+.promptPage > .promptPage_centerArea {
+    flex-shrink: 0;
+    flex-grow: 0;
+    width: 380px; /* 默认宽度，会被Vue的style覆盖 */
+    min-width: 320px;
+    max-width: 800px; /* 允许用户拖动到更宽 */
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    transition: width 0.1s ease-out; /* 拖动时的平滑过渡 */
+}
+
+/* 中间区域最大化状态 */
+.promptPage > .promptPage_centerAreaMaximized {
+    flex: 1 1 auto !important; /* 占据所有可用空间 */
+    max-width: none !important; /* 取消最大宽度限制 */
+    min-width: 350px;
+}
+
+    .promptPage_centerArea > .entertarget {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        height: 100%;
+    }
+
+/*右侧模块 - 输出和分析*/
+.promptPage > .promptPage_rightArea {
+    flex: 1 1 auto; /* 优先扩展，占据剩余空间 */
+    min-width: 400px;
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* 右侧区域最大化状态 */
+.promptPage > .promptPage_rightAreaMaximized {
+    flex: 1 1 auto !important; /* 占据所有可用空间 */
+    min-width: 400px;
+}
+
+/* 右侧区域隐藏状态（中间区域最大化时） */
+.promptPage > .promptPage_rightAreaHidden {
+    flex: 0 0 0 !important; /* 不占用任何空间 */
+    min-width: 0 !important;
+    max-width: 0 !important;
+    width: 0 !important;
+    opacity: 0;
+    overflow: hidden;
+    padding: 0;
+    gap: 0;
+}
+/*右侧模块 输出区域*/
+.promptPage_rightArea > .outputArea {
+    flex: 1;
+    /*min-height:169px;*/
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 15px;
+    overflow: hidden;
+    min-height: 0; /* 重要：允许flex收缩 */
+    position: relative; /* 为自定义滚动条定位 */
+}
+/* 定制滚动条样式 */
+    .outputArea_contentBox::-webkit-scrollbar,
+    .configurineArea::-webkit-scrollbar {
+        width: 8px; /* 滚动条的宽度 */
+    }
+
+    .outputArea_contentBox::-webkit-scrollbar-track,
+    .configurineArea::-webkit-scrollbar-track {
+        background: transparent; /* 滚动条轨道的背景色 */
+    }
+
+    .outputArea_contentBox::-webkit-scrollbar-thumb,
+    .configurineArea::-webkit-scrollbar-thumb {
+        background: #DCDFE6; /* 滚动条滑块的背景色 */
+        border-radius: 4px; /* 滚动条滑块的圆角 */
+    }
+
+        .outputArea_contentBox::-webkit-scrollbar-thumb:hover,
+        .configurineArea::-webkit-scrollbar-thumb:hover {
+            background: #888; /* 鼠标悬停时滚动条滑块的背景色 */
+        }
+
+/* VSCode风格的自定义滚动条缩略图 */
+.custom-scrollbar-thumbnail {
+    position: absolute;
+    right: 8px; /* 与滚动条对齐 */
+    top: 115px; /* 从内容区域开始，避免覆盖标题栏和最大化按钮 (boxCard padding 10px + promptVersion ~40px + gap 15px + titleRow 35px + gap 15px) */
+    bottom: 0;
+    width: 140px; /* 增加宽度以容纳评分信息 */
+    background: rgba(255, 255, 255, 0.85); /* 增加透明度 */
+    border-left: 1px solid rgba(224, 224, 224, 0.6);
+    z-index: 1001;
+    pointer-events: auto;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.08);
+    animation: slideInRight 0.2s ease-out;
+    backdrop-filter: blur(6px); /* 增强毛玻璃效果 */
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.thumbnail-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 8px 4px;
+    overflow: hidden;
+}
+
+.thumbnail-item {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    background: #f0f0f0;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    padding: 6px 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    box-sizing: border-box;
+    overflow: hidden;
+    gap: 3px;
+}
+
+.thumbnail-item:hover {
+    background: #e3f2fd;
+    border-color: #42a5f5;
+    transform: scale(1.03);
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.thumbnail-item-active {
+    background: #bbdefb !important;
+    border: 2px solid #2196F3 !important;
+    box-shadow: 0 2px 10px rgba(33, 150, 243, 0.35);
+    z-index: 3;
+}
+
+/* 缩略图内容容器 */
+.thumbnail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    position: relative;
+    z-index: 2;
+}
+
+/* 时间显示 */
+.thumbnail-time {
+    font-size: 9px;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    line-height: 1.2;
+    text-align: center;
+    font-weight: 500;
+}
+
+.thumbnail-item-active .thumbnail-time {
+    color: #1976D2;
+    font-weight: 600;
+}
+
+/* 评分显示 */
+.thumbnail-score {
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.thumbnail-item-active .thumbnail-score {
+    color: #1565C0;
+    font-weight: 700;
+}
+
+/* Excel风格数据条背景 */
+.thumbnail-score-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, 
+        rgba(76, 175, 80, 0.15) 0%, 
+        rgba(76, 175, 80, 0.25) 100%);
+    border-radius: 3px 0 0 3px;
+    z-index: 1;
+    transition: width 0.3s ease;
+}
+
+/* 根据评分等级调整颜色 */
+.thumbnail-score-bar.score-excellent {
+    background: linear-gradient(90deg, 
+        rgba(76, 175, 80, 0.2) 0%, 
+        rgba(76, 175, 80, 0.35) 100%); /* 绿色 - 优秀 8-10分 */
+}
+
+.thumbnail-score-bar.score-good {
+    background: linear-gradient(90deg, 
+        rgba(33, 150, 243, 0.2) 0%, 
+        rgba(33, 150, 243, 0.35) 100%); /* 蓝色 - 良好 6-8分 */
+}
+
+.thumbnail-score-bar.score-medium {
+    background: linear-gradient(90deg, 
+        rgba(255, 193, 7, 0.2) 0%, 
+        rgba(255, 193, 7, 0.35) 100%); /* 黄色 - 中等 4-6分 */
+}
+
+.thumbnail-score-bar.score-low {
+    background: linear-gradient(90deg, 
+        rgba(255, 152, 0, 0.2) 0%, 
+        rgba(255, 152, 0, 0.35) 100%); /* 橙色 - 较低 2-4分 */
+}
+
+.thumbnail-score-bar.score-poor {
+    background: linear-gradient(90deg, 
+        rgba(244, 67, 54, 0.2) 0%, 
+        rgba(244, 67, 54, 0.35) 100%); /* 红色 - 差 0-2分 */
+}
+
+/* 激活状态下的数据条颜色更深 */
+.thumbnail-item-active .thumbnail-score-bar.score-excellent {
+    background: linear-gradient(90deg, 
+        rgba(76, 175, 80, 0.3) 0%, 
+        rgba(76, 175, 80, 0.45) 100%);
+}
+
+.thumbnail-item-active .thumbnail-score-bar.score-good {
+    background: linear-gradient(90deg, 
+        rgba(33, 150, 243, 0.3) 0%, 
+        rgba(33, 150, 243, 0.45) 100%);
+}
+
+.thumbnail-item-active .thumbnail-score-bar.score-medium {
+    background: linear-gradient(90deg, 
+        rgba(255, 193, 7, 0.3) 0%, 
+        rgba(255, 193, 7, 0.45) 100%);
+}
+
+.thumbnail-item-active .thumbnail-score-bar.score-low {
+    background: linear-gradient(90deg, 
+        rgba(255, 152, 0, 0.3) 0%, 
+        rgba(255, 152, 0, 0.45) 100%);
+}
+
+.thumbnail-item-active .thumbnail-score-bar.score-poor {
+    background: linear-gradient(90deg, 
+        rgba(244, 67, 54, 0.3) 0%, 
+        rgba(244, 67, 54, 0.45) 100%);
+}
+
+/* 可视区域指示器 */
+.thumbnail-viewport {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    background: rgba(33, 150, 243, 0.15);
+    border: 1px solid rgba(33, 150, 243, 0.4);
+    border-radius: 2px;
+    pointer-events: none;
+    transition: all 0.1s ease;
+    min-height: 20px;
+}
+
+/* 不需要调整内容宽度，滚动条悬浮显示 */
+.promptPage_rightArea > .outputArea > .titleRow {
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+        .promptPage_rightArea > .outputArea > .titleRow > .titleRow_scoreBox {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 5px;
+            color: #333;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            height: 50px;
+        }
+
+    .promptPage_rightArea > .outputArea > .outputArea_contentBox {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 10px;
+        box-sizing: border-box;
+        overflow-y: auto;
+        overflow-x: hidden;
+        min-height: 0; /* 重要：允许flex收缩 */
+    }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem {
+            padding: 10px 5px;
+            border-radius: 5px;
+            border: 1px solid #DCDFE6;
+            word-break: break-all;
+       
+            position: relative;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxActiveItem {
+            border-color: #3EC5AF;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .infoRow {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 10px;
+            color: #999;
+            font-size: 0.75rem;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow {
+            margin-top: 5px;
+            padding: 0 5px;
+            color: #333;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            white-space: normal;  /* 改为 normal，让 HTML 标签自然控制换行，避免多余空行 */
+        }
+
+        /* Markdown 列表样式优化 */
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow ul,
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow ol {
+            margin: 4px 0;           /* 减少上下间距，避免过多空行 */
+            padding-left: 24px;      /* 保持左侧缩进 */
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow li {
+            margin: 2px 0;           /* 减少列表项之间的间距 */
+            padding: 0;              /* 确保无额外 padding */
+        }
+
+        /* Markdown table 样式 */
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow table thead {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow table th {
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #303133;
+            border-bottom: 2px solid #409eff;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow table tbody tr {
+            border-bottom: 1px solid #ebeef5;
+            transition: background-color 0.2s ease;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow table tbody tr:hover {
+            background-color: #f5f7fa;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow table td {
+            padding: 10px 12px;
+            color: #606266;
+            font-size: 14px;
+            border-bottom: 1px solid #ebeef5;
+            word-break: break-word;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Markdown 代码块样式 */
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow pre {
+            background-color: #f6f8fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 16px;
+            padding-top: 40px; /* 为复制按钮留出空间 */
+            margin: 12px 0;
+            overflow-x: auto;
+            line-height: 1.45;
+            position: relative;
+        }
+        
+        /* 代码块复制按钮 */
+        .code-copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            opacity: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        /* 输出区域的复制按钮需要避开右侧滚动条缩略图 (140px + 8px margin) */
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow .code-copy-btn {
+            right: 160px;
+        }
+        
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow pre:hover .code-copy-btn,
+        .chat-message-content pre:hover .code-copy-btn {
+            opacity: 1;
+        }
+        
+        .code-copy-btn:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transform: translateY(-1px);
+        }
+        
+        .code-copy-btn:active {
+            transform: translateY(0);
+        }
+        
+        .code-copy-btn.copied {
+            background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+        }
+        
+        .code-copy-btn i {
+            font-size: 14px;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow pre code {
+            display: block;
+            background: transparent;
+            border: none;
+            padding: 0;
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', 'SFMono-Regular', monospace;
+            font-size: 13px;
+            color: #24292e;
+            line-height: 1.6;
+            white-space: pre;
+            overflow-x: auto;
+            word-wrap: normal;
+        }
+
+        /* 行内代码样式 */
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow code {
+            background-color: rgba(175, 184, 193, 0.2);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', 'SFMono-Regular', monospace;
+            font-size: 13px;
+            color: #e83e8c;
+        }
+
+        /* 代码块滚动条样式 */
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow pre::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow pre::-webkit-scrollbar-track {
+            background: #e1e4e8;
+            border-radius: 4px;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow pre::-webkit-scrollbar-thumb {
+            background: #959da5;
+            border-radius: 4px;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow pre::-webkit-scrollbar-thumb:hover {
+            background: #6a737d;
+        }
+
+        /* Markdown 标题样式 */
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow h1,
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow h2,
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow h3,
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow h4,
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow h5,
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow h6 {
+            margin: 16px 0 8px 0;
+            font-weight: 600;
+            line-height: 1.25;
+            border-bottom: 1px solid #eaecef;
+            padding-bottom: 8px;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow h1 {
+            font-size: 24px;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow h2 {
+            font-size: 20px;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow h3 {
+            font-size: 18px;
+            border-bottom: none;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow h4 {
+            font-size: 16px;
+            border-bottom: none;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow h5,
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow h6 {
+            font-size: 14px;
+            border-bottom: none;
+        }
+
+        /* Markdown 引用块样式 */
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow blockquote {
+            padding: 8px 16px;
+            margin: 12px 0;
+            color: #6a737d;
+            border-left: 4px solid #dfe2e5;
+            background-color: #f6f8fa;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow blockquote p {
+            margin: 0;
+        }
+
+        /* Markdown 段落间距 */
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow p {
+            margin: 8px 0;
+        }
+
+        /* Markdown 水平分割线 */
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow hr {
+            height: 2px;
+            padding: 0;
+            margin: 16px 0;
+            background-color: #e1e4e8;
+            border: 0;
+        }
+
+        /* Markdown 链接样式 */
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .contentRow a:hover {
+            text-decoration: underline;
+        }
+
+        /* SystemMessage 折叠面板样式 */
+        .tacticalFormBox .el-collapse {
+            border: 1px solid #e4e7ed;
+            border-radius: 4px;
+        }
+        
+        .tacticalFormBox .el-collapse-item__header {
+            padding: 12px 15px;
+            background-color: #f5f7fa;
+            font-weight: 600;
+            color: #303133;
+        }
+        
+        .tacticalFormBox .el-collapse-item__header:hover {
+            background-color: #ecf5ff;
+        }
+        
+        .tacticalFormBox .el-collapse-item__content {
+            padding: 0;
+        }
+        
+        .tacticalFormBox .el-collapse-item__wrap {
+            border-bottom: none;
+        }
+        
+        /* SystemMessage 内容区域样式 */
+        .system-message-content {
+            background-color: #f5f7fa;
+            padding: 12px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', 'SFMono-Regular', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 300px;
+            overflow-y: auto;
+            color: #303133;
+            border: 1px solid #e4e7ed;
+        }
+        
+        .system-message-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .system-message-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        .system-message-content::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        
+        .system-message-content::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .operateRow {
+            margin-top: 5px;
+            margin-right: 160px; /* 为右侧滚动条预留空间 */
+            display: flex;
+            flex-wrap: wrap; /* 允许换行，避免空间不足 */
+            align-items: center;
+            justify-content: flex-start; /* 左对齐 */
+            gap: 10px;
+            color: #0083FF;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+        }
+
+            .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .operateRow > .operateRow_item {
+                display: flex;
+                flex-wrap: nowrap;
+                align-items: center;
+                gap: 3px;
+                cursor: pointer;
+            }
+            
+                /* AI评分加载状态 */
+                .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .operateRow > .operateRow_item .el-icon-loading {
+                    color: #409EFF;
+                    font-size: 14px;
+                    margin-right: 2px;
+                }
+
+                .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .operateRow > .operateRow_item > .imgIcon {
+                    flex-shrink: 0;
+                    width: 9px;
+                    height: 11px;
+                }
+
+        .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .scoreRow {
+            margin-top: 6px;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #DCDFE6;
+            background-color: #FFF;
+            position:absolute;
+            bottom:10px;
+            left:0px; /* 改为左侧显示 */
+            z-index:999999;
+            width:350px;
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.15); /* 添加阴影 */
+        
+        }
+
+            .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .scoreRow > .scoreBtnArea {
+                margin-top: 5px;
+                padding-left: 20px;
+                display: flex;
+                align-items: center;
+            }
+
+            .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .scoreRow > .alScoreArea {
+                position: relative;
+            }
+
+                .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .scoreRow > .alScoreArea > .titleRow {
+                    margin-top: 10px;
+                    color: #333;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 400;
+                }
+
+                .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .scoreRow > .alScoreArea > .valFormItem {
+                    margin-top: 10px;
+                    display: flex;
+                    align-items: center;
+                    flex-wrap: nowrap;
+                    gap: 5px;
+                }
+
+                    .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .scoreRow > .alScoreArea > .valFormItem > .label {
+                        color: #333;
+                        font-size: 14px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: normal;
+                    }
+
+                    .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .scoreRow > .alScoreArea > .valFormItem > .input {
+                        flex: 1;
+                    }
+
+                .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .scoreRow > .alScoreArea > .aiOperation {
+                    margin-top: 15px;
+                    padding-left: 10px;
+                    display: flex;
+                    align-items: center;
+                    flex-wrap: nowrap;
+                    justify-content: space-between;
+                }
+
+            .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .scoreRow > .manualScoreArea > .titleRow {
+                margin-top: 20px;
+                color: #333;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 400;
+            }
+
+            .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .scoreRow > .manualScoreArea > .sliderTextRow {
+                margin-top: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: nowrap;
+                font-size: 14px;
+                color: #333;
+                font-weight: 400;
+            }
+
+            .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .scoreRow > .manualScoreArea > .input {
+                margin-top: 10px;
+            }
+
+            .promptPage_rightArea > .outputArea > .outputArea_contentBox > .contentBoxItem > .scoreRow > .manualScoreArea > .manualOperation {
+                margin-top: 15px;
+               display:flex;
+               justify-content:center;
+               align-items:end;
+            }
+
+/*右侧模块 分析区域*/
+.promptPage_rightArea > .analysisArea {
+    flex: 0 0 auto; /* 不伸缩 */
+    height: 260px; /* 减小高度，留更多空间给输出区域 */
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 5px;
+    box-sizing: border-box;
+}
+
+    .promptPage_rightArea > .analysisArea > .echartsBox {
+        width: 100%;
+        height: 200px; /* 调整图表高度 */
+        box-sizing: border-box;
+    }
+
+/*版本记录 btn*/
+.promptPage > .versionBtn {
+    position: fixed;
+    right: 0;
+    top: 135px;
+    padding-right: 5px;
+    width: 60px;
+    height: 22px;
+    line-height: 22px;
+    text-align: right;
+    border-radius: 14px 0px 0px 14px;
+    opacity: 0.9;
+    background: linear-gradient(118deg, #3EC5AF 1.51%, #0080FF 81.2%);
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.15);
+    color: #FFF;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+    .promptPage > .versionBtn:hover {
+        transform: scale(1.1);
+    }
+/*版本记录 抽屉*/
+.promptPage .versionDrawerArea {
+    padding: 10px;
+    position: relative;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+}
+
+.versionDrawerArea > .versionDrawerArea_titleRow {
+    margin: 5px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+}
+
+    .versionDrawerArea > .versionDrawerArea_titleRow > .leftBox {
+        color: #333;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 600;
+    }
+
+    .versionDrawerArea > .versionDrawerArea_titleRow > .imgIcon {
+        flex-shrink: 0;
+        width: 12px;
+        height: 12px;
+        cursor: pointer;
+    }
+
+.versionDrawerArea > .versionDrawerArea_inputRow {
+    margin-top: 15px;
+}
+
+.versionDrawerArea > .versionDrawerArea_contentRow {
+    margin-top: 15px;
+    min-height: 300px;
+    height: 72%;
+    overflow: hidden;
+    overflow-y: auto;
+}
+
+    .versionDrawerArea > .versionDrawerArea_contentRow .custom-tree-node {
+        flex: 1;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .versionDrawerArea > .versionDrawerArea_contentRow .custom-tree-node .treeLabelBox {
+            color: #666;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            word-break: break-all;
+        }
+
+        .versionDrawerArea > .versionDrawerArea_contentRow .custom-tree-node .treeMoreIcon {
+            flex-shrink: 0;
+            width: 15px;
+            height: 10px;
+        }
+/*tree 更多提示操作区域*/
+.versionTreeMorePopover {
+    padding: 0 !important;
+}
+
+    .versionTreeMorePopover > .operateArea {
+        border-radius: 4px;
+        background: #FFF;
+    }
+
+        .versionTreeMorePopover > .operateArea > .operateItem {
+            width: 100%;
+            height: 32px;
+            color: #333;
+            text-align: center;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .versionTreeMorePopover > .operateArea > .operateItem:hover {
+                background-color: #F3F4F6;
+            }
+
+.promptResult_Item_Title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    line-height: 20px;
+    margin-right: 160px; /* 为右侧滚动条预留空间 */
+}
+
+    .promptResult_Item_Title .promptReultTimeArea {
+        color: #6f6f6f;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+
+.copyButtonArea {
+    text-align: right;
+    font-size: 11px;
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+    .copyButtonArea a {
+        border: 1px solid #aaa;
+        border-radius: 5px;
+        padding: 0px 8px;
+        display: inline-block;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+        line-height: 20px;
+    }
+
+        .copyButtonArea a:hover {
+            background-color: rgb(38 169 233);
+            color: #fff;
+            border-color: rgb(38 169 233);
+            box-shadow: 0 0 5px rgb(38 169 233 / 87%);
+            transform: translateY(-1px);
+        }
+
+.sidebarbtn{
+    position:absolute;
+    top:50%;
+    right:-20px;
+}
+.trapezoid {
+    position: absolute;
+    right:-19px;
+    top: 50%;
+    width: 20px;
+    height: 50px;
+    background: linear-gradient(90deg, #fff 13.46%, #fff 59.95%);
+    transform: perspective(0.1em) rotateY(181deg);
+    border-radius: 5px;
+}
+.sidebarview {
+    transform: rotate(180deg);
+}
+.promptVersion{
+    display:flex;
+    justify-content:space-between;
+    align-items: flex-start;
+}
+
+.promptVersion-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.promptVersion-row {
+    display: flex;
+    align-items: center;
+}
+
+.promptVersion-info {
+    font-size: 13px;
+    color: #606266;
+}
+
+/* 可拖动分隔条样式 */
+.resize-handle {
+    width: 8px;
+    flex-shrink: 0;
+    cursor: col-resize;
+    position: relative;
+    background: transparent;
+    transition: background-color 0.2s ease;
+    z-index: 100;
+    user-select: none; /* 防止双击选中文本 */
+}
+
+/* 使用伪元素扩展可点击区域，不影响布局 */
+.resize-handle::after {
+    content: '';
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    top: 0;
+    bottom: 0;
+    cursor: col-resize;
+}
+
+.resize-handle:hover {
+    background-color: rgba(64, 158, 255, 0.2);
+}
+
+.resize-handle:active {
+    background-color: rgba(64, 158, 255, 0.4);
+}
+
+/* 分隔条中间的指示线 */
+.resize-handle::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 2px;
+    height: 60px;
+    background-color: #dcdfe6;
+    border-radius: 1px;
+    transition: all 0.2s ease;
+}
+
+.resize-handle:hover::before {
+    background-color: #409eff;
+    height: 80px;
+    width: 3px;
+}
+
+.resize-handle:active::before {
+    background-color: #409eff;
+    height: 100px;
+    width: 4px;
+}
+
+/* 双击还原时的闪烁动画 */
+@keyframes resetFlash {
+    0%, 100% {
+        background-color: rgba(64, 158, 255, 0.2);
+    }
+    50% {
+        background-color: rgba(67, 207, 124, 0.6);
+    }
+}
+
+.resize-handle.reset-animation {
+    animation: resetFlash 0.6s ease;
+}
+
+/* 推理过程样式 */
+think {
+    display: block;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px 0;
+    position: relative;
+}
+
+think::before {
+    content: "推理过程";
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    background-color: #fff;
+    padding: 0 8px;
+    font-size: 12px;
+    color: #666;
+    border-radius: 4px;
+}
+
+/* ========== Prompt 对比对话框样式（Git Diff 风格） ========== */
+
+/* 对话框主体 */
+.prompt-compare-dialog .el-dialog__body {
+    padding: 15px 20px;
+    max-height: 78vh;
+    overflow-y: auto;
+}
+
+/* 选择器区域 - 紧凑横向布局 */
+.compare-selector {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 15px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.compare-selector .el-select {
+    flex: 1;
+    max-width: 45%;
+}
+
+.compare-selector .el-button {
+    flex-shrink: 0;
+    font-size: 14px;
+    padding: 8px 15px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.compare-selector .el-button:hover {
+    transform: scale(1.05);
+    color: #409eff;
+    background-color: #ecf5ff;
+}
+
+/* 评分统计对比卡片 */
+.compare-score-cards {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.score-card {
+    flex: 1;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid #e4e7ed;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+}
+
+.score-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.score-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: linear-gradient(135deg, #409eff 0%, #66b1ff 100%);
+    color: white;
+}
+
+.score-card-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.score-card-header .el-button {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.score-card-header .el-button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: scale(1.05);
+}
+
+.score-card-body {
+    display: flex;
+    padding: 15px;
+    gap: 20px;
+}
+
+.score-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    background: #f5f7fa;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+.score-item:hover {
+    background: #ecf5ff;
+}
+
+.score-label {
+    font-size: 12px;
+    color: #909399;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.score-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #409eff;
+    font-family: 'Arial', sans-serif;
+}
+
+.score-value.score-empty {
+    color: #c0c4cc;
+    font-size: 20px;
+}
+
+/* 对比内容区域 */
+.compare-content {
+    margin-top: 0;
+}
+
+/* 紧凑型信息表格 */
+.compare-info-table,
+.compare-params-table {
+    margin-bottom: 15px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.compare-info-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.compare-info-table thead {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+}
+
+.compare-info-table th {
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #303133;
+    border-bottom: 2px solid #409eff;
+    font-size: 14px;
+}
+
+.compare-info-table .version-tag {
+    font-size: 12px;
+    color: #606266;
+    background: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: 10px;
+    border: 1px solid #dcdfe6;
+}
+
+.compare-info-table tbody tr {
+    border-bottom: 1px solid #ebeef5;
+    transition: background-color 0.2s ease;
+}
+
+.compare-info-table tbody tr:hover {
+    background-color: #f5f7fa;
+}
+
+.compare-info-table tbody tr.has-diff {
+    background-color: #fff7e6;
+}
+
+.compare-info-table tbody tr.has-diff:hover {
+    background-color: #fff3d9;
+}
+
+.compare-info-table td {
+    padding: 10px 15px;
+    color: #606266;
+    font-size: 13px;
+    position: relative;
+}
+
+.compare-info-table td.field-name {
+    font-weight: 600;
+    color: #909399;
+    background: #fafbfc;
+}
+
+.compare-info-table .diff-mark {
+    color: #ff9800;
+    margin-left: 8px;
+    font-size: 12px;
+}
+
+/* Diff 区块样式 */
+.compare-diff-section {
+    margin-bottom: 15px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.diff-title {
+    margin: 0;
+    padding: 12px 15px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+    border-bottom: 2px solid #dcdfe6;
+    font-size: 14px;
+    font-weight: 600;
+    color: #303133;
+}
+
+/* Diff 容器（支持同步滚动） */
+.compare-diff-container {
+    display: flex;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: 500px;
+}
+
+.compare-columns {
+    display: flex;
+    width: 100%;
+    min-width: 100%;
+}
+
+.compare-diff-column {
+    flex: 1;
+    min-width: 50%;
+    border-right: 2px solid #e4e7ed;
+}
+
+.compare-diff-column:last-child {
+    border-right: none;
+}
+
+/* Diff 列头部 */
+.diff-column-header {
+    padding: 10px 15px;
+    background: #f5f7fa;
+    border-bottom: 1px solid #dcdfe6;
+    font-weight: 600;
+    font-size: 13px;
+    color: #606266;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.diff-badge {
+    font-size: 11px;
+    background: #fff7e6;
+    color: #ff9800;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid #ffb74d;
+    font-weight: normal;
+}
+
+/* Diff 代码块 */
+.diff-code-block {
+    padding: 15px;
+    background: #fafbfc;
+    min-height: 200px;
+}
+
+.diff-code-block.has-content-diff {
+    background: #fff7e6;
+    border-left: 4px solid #ff9800;
+}
+
+.diff-code-block pre {
+    margin: 0;
+    padding: 0;
+    white-space: pre;
+    word-wrap: break-word;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #2c3e50;
+}
+
+/* Git风格差异高亮 */
+.diff-line {
+    display: block;
+    padding: 2px 8px;
+    margin: 0 0 1px 0;
+    border-radius: 3px;
+    transition: background-color 0.2s ease;
+    line-height: 1.6;
+}
+
+.diff-line:hover {
+    opacity: 0.9;
+}
+
+/* 新增的内容（绿色） */
+.diff-added {
+    background-color: #e6ffec;
+    color: #22863a;
+    border-left: 3px solid #34d058;
+}
+
+/* 删除的内容（红色） */
+.diff-removed {
+    background-color: #ffeef0;
+    color: #d73a49;
+    border-left: 3px solid #d73a49;
+}
+
+/* 修改的内容（黄色边框，用于行内差异） */
+.diff-modified {
+    background-color: #fff8e1;
+    color: #2c3e50;
+    border-left: 3px solid #ffa726;
+}
+
+/* 未修改的内容（灰色） */
+.diff-unchanged {
+    color: #6a737d;
+    background-color: transparent;
+}
+
+/* 行内单词级别差异高亮 */
+.diff-word-removed {
+    background-color: #fdb8c0;
+    color: #b31d28;
+    padding: 1px 2px;
+    border-radius: 2px;
+    font-weight: 600;
+    text-decoration: line-through;
+}
+
+.diff-word-added {
+    background-color: #acf2bd;
+    color: #176f2c;
+    padding: 1px 2px;
+    border-radius: 2px;
+    font-weight: 600;
+}
+
+/* 空内容提示 */
+.diff-empty {
+    color: #909399;
+    font-style: italic;
+}
+
+/* Diff容器滚动条 */
+.compare-diff-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.compare-diff-container::-webkit-scrollbar-track {
+    background: #f5f7fa;
+}
+
+.compare-diff-container::-webkit-scrollbar-thumb {
+    background: #c0c4cc;
+    border-radius: 4px;
+}
+
+.compare-diff-container::-webkit-scrollbar-thumb:hover {
+    background: #909399;
+}
+
+
+/* 请求参数表格特殊样式 */
+.compare-params-table code {
+    background: #f5f7fa;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 12px;
+    color: #e96900;
+}
+
+.compare-params-table td code {
+    display: inline-block;
+    max-width: 100%;
+    word-break: break-all;
+}
+
+/* 空状态 */
+.compare-empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: #909399;
+}
+
+.compare-empty-state i {
+    display: block;
+    margin-bottom: 20px;
+}
+
+.compare-empty-state p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* 空参数提示 */
+.compare-empty-params {
+    text-align: center;
+    padding: 30px 20px;
+    color: #909399;
+    background: #fafbfc;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.compare-empty-params i {
+    font-size: 24px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.compare-empty-params span {
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+/* 对话框底部按钮 */
+.prompt-compare-dialog .dialog-footer {
+    text-align: center;
+    padding: 15px 0 0 0;
+}
+
+/* 响应式调整 */
+@media (max-width: 1400px) {
+    .compare-columns {
+        gap: 20px;
+    }
+    
+    .compare-column {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .compare-selector {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .compare-selector .el-select {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .compare-score-cards {
+        flex-direction: column;
+    }
+    
+    .score-card-body {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 768px) {
+    .score-card-body {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .score-value {
+        font-size: 20px;
+    }
+}
+
+/* ========== 模型选择器自定义显示 ========== */
+.model-select .el-select-dropdown__item {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    padding: 8px 20px !important;
+    line-height: normal !important;
+    overflow: visible !important;
+    white-space: normal !important;
+}
+
+.model-option-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    width: 100%;
+    min-height: fit-content;
+}
+
+.model-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.model-name {
+    font-size: 14px;
+    color: #303133;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.model-version {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 6px;
+    background: linear-gradient(135deg, #e8f4ff 0%, #d4e9ff 100%);
+    color: #409eff;
+    border-radius: 3px;
+    font-weight: 600;
+    border: 1px solid #b3d8ff;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.model-deployment {
+    font-size: 11px;
+    color: #909399;
+    line-height: 1.3;
+    font-style: italic;
+    display: block;
+    word-wrap: break-word;
+}
+
+/* 选中状态 */
+.model-select .el-select-dropdown__item.selected .model-name {
+    color: #409eff;
+    font-weight: 600;
+}
+
+.model-select .el-select-dropdown__item.selected .model-version {
+    background: linear-gradient(135deg, #409eff 0%, #66b1ff 100%);
+    color: white;
+    border-color: #409eff;
+}
+
+.model-select .el-select-dropdown__item.selected .model-deployment {
+    color: #66b1ff;
+}
+
+/* 悬停状态 */
+.model-select .el-select-dropdown__item:hover .model-name {
+    color: #409eff;
+}
+
+.model-select .el-select-dropdown__item:hover .model-version {
+    background: linear-gradient(135deg, #d4e9ff 0%, #c0dfff 100%);
+    border-color: #409eff;
+}
+
+.model-select .el-select-dropdown__item:hover .model-deployment {
+    color: #66b1ff;
+}
+
+/* ========== 对比窗口版本号复制按钮 ========== */
+.copy-version-icon {
+    margin-left: 8px;
+    font-size: 14px;
+    color: #909399;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    vertical-align: middle;
+}
+
+.copy-version-icon:hover {
+    color: #409eff;
+    transform: scale(1.1);
+}
+
+.copy-version-icon:active {
+    transform: scale(0.95);
+}
+
+/* 继续聊天 - 对话历史容器 */
+.chat-history-container {
+    max-height: 500px;
+    min-height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid #DCDFE6;
+    border-radius: 8px;
+    padding: 16px;
+    background: linear-gradient(to bottom, #F5F7FA 0%, #FFFFFF 100%);
+    scroll-behavior: smooth;
+    position: relative;
+}
+
+/* 对话历史容器滚动条样式 */
+.chat-history-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-history-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-history-container::-webkit-scrollbar-thumb {
+    background: #DCDFE6;
+    border-radius: 4px;
+}
+
+.chat-history-container::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+/* System Message 在对话历史容器内的样式 */
+.system-message-in-chat-history {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #E4E7ED;
+}
+
+.system-message-in-chat-history .el-collapse {
+    border: none;
+}
+
+.system-message-in-chat-history .el-collapse-item {
+    border: none;
+}
+
+.system-message-in-chat-history .el-collapse-item__header {
+    background-color: #F5F7FA;
+    border: 1px solid #E4E7ED;
+    border-radius: 6px;
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #303133;
+    transition: all 0.3s;
+}
+
+.system-message-in-chat-history .el-collapse-item__header:hover {
+    background-color: #EBEEF5;
+}
+
+.system-message-in-chat-history .el-collapse-item__wrap {
+    border: none;
+    background-color: transparent;
+}
+
+.system-message-in-chat-history .el-collapse-item__content {
+    padding: 12px 0 0 0;
+}
+
+.system-message-in-chat-history .system-message-content {
+    background-color: #F5F7FA;
+    padding: 12px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', 'SFMono-Regular', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 300px;
+    overflow-y: auto;
+    color: #303133;
+    border: 1px solid #E4E7ED;
+}
+
+.system-message-in-chat-history .system-message-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.system-message-in-chat-history .system-message-content::-webkit-scrollbar-track {
+    background: #F1F1F1;
+    border-radius: 4px;
+}
+
+.system-message-in-chat-history .system-message-content::-webkit-scrollbar-thumb {
+    background: #C1C1C1;
+    border-radius: 4px;
+}
+
+.system-message-in-chat-history .system-message-content::-webkit-scrollbar-thumb:hover {
+    background: #A8A8A8;
+}
+
+/* 空状态提示 */
+.chat-empty-tip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    color: #909399;
+    font-size: 14px;
+}
+
+.chat-empty-tip i {
+    font-size: 48px;
+    margin-bottom: 12px;
+    color: #C0C4CC;
+}
+
+/* 对话消息项 */
+.chat-message-item {
+    display: flex;
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 用户消息（右侧对齐） */
+.chat-message-user {
+    flex-direction: row-reverse;
+}
+
+.chat-message-user .chat-message-content-wrapper {
+    background-color: #409EFF;
+    color: #FFFFFF;
+    border-top-right-radius: 0;
+}
+
+.chat-message-user .chat-message-content {
+    color: #FFFFFF;
+}
+
+.chat-message-user .chat-message-header {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* 助手消息（左侧对齐） */
+.chat-message-assistant {
+    flex-direction: row;
+}
+
+.chat-message-assistant .chat-message-content-wrapper {
+    background-color: #FFFFFF;
+    color: #303133;
+    border-top-left-radius: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 消息头像 */
+.chat-message-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: 0 12px;
+    font-size: 18px;
+}
+
+.chat-message-user .chat-message-avatar {
+    background: linear-gradient(135deg, #409EFF 0%, #66B1FF 100%);
+    color: #FFFFFF;
+}
+
+.chat-message-assistant .chat-message-avatar {
+    background: linear-gradient(135deg, #67C23A 0%, #85CE61 100%);
+    color: #FFFFFF;
+}
+
+/* 消息内容包装器 */
+.chat-message-content-wrapper {
+    flex: 1;
+    max-width: 75%;
+    border-radius: 12px;
+    padding: 12px 16px;
+    position: relative;
+}
+
+/* 消息头部（角色、序号、时间） */
+.chat-message-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.chat-message-role {
+    font-weight: 600;
+}
+
+.chat-message-sequence {
+    background-color: rgba(0, 0, 0, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.chat-message-user .chat-message-sequence {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.chat-message-time {
+    margin-left: auto;
+    opacity: 0.7;
+}
+
+/* 消息内容 */
+.chat-message-content {
+    line-height: 1.6;
+    word-wrap: break-word;
+    /* 移除 white-space: pre-wrap; 因为 Markdown 已解析为 HTML，HTML 标签会自然控制换行 */
+    /* 保留此属性会导致 HTML 标签之间的换行符被保留，造成多余空行 */
+    font-size: 14px;
+}
+
+.chat-message-content p {
+    margin: 0 0 8px 0;
+}
+
+.chat-message-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* 行内代码样式 */
+.chat-message-content code {
+    background-color: rgba(0, 0, 0, 0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', 'SFMono-Regular', monospace;
+    font-size: 13px;
+    color: #e83e8c;
+}
+
+.chat-message-user .chat-message-content code {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+/* 代码块样式 */
+.chat-message-content pre {
+    background-color: #f6f8fa;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    padding: 12px;
+    padding-top: 40px; /* 为复制按钮留出空间 */
+    overflow-x: auto;
+    margin: 8px 0;
+    line-height: 1.45;
+    position: relative;
+}
+
+.chat-message-user .chat-message-content pre {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 用户消息中的复制按钮特殊样式 */
+.chat-message-user .code-copy-btn {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.2) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.chat-message-user .code-copy-btn:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.3) 100%);
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.chat-message-content pre code {
+    display: block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-family: 'Consolas', 'Monaco', 'Courier New', 'SFMono-Regular', monospace;
+    font-size: 13px;
+    color: #24292e;
+    line-height: 1.6;
+    white-space: pre;
+    overflow-x: auto;
+    word-wrap: normal;
+}
+
+.chat-message-user .chat-message-content pre code {
+    color: #ffffff;
+}
+
+/* 代码块滚动条样式 */
+.chat-message-content pre::-webkit-scrollbar {
+    height: 8px;
+}
+
+.chat-message-content pre::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+.chat-message-content pre::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+.chat-message-content pre::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.chat-message-content ul,
+.chat-message-content ol {
+    margin: 4px 0;           /* 优化：减少上下间距，避免过多空行 */
+    padding-left: 24px;      /* 保持左侧缩进 */
+}
+
+.chat-message-content li {
+    margin: 2px 0;           /* 优化：减少列表项之间的间距 */
+    padding: 0;              /* 确保无额外 padding */
+}
+
+.chat-message-content blockquote {
+    border-left: 3px solid rgba(0, 0, 0, 0.2);
+    padding-left: 12px;
+    margin: 8px 0;
+    opacity: 0.8;
+}
+
+.chat-message-user .chat-message-content blockquote {
+    border-left-color: rgba(255, 255, 255, 0.4);
+}
+
+/* 消息反馈区域（只有助手消息显示） */
+.chat-message-feedback {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.chat-message-user .chat-message-feedback {
+    border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.chat-message-feedback .el-button {
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+.chat-message-feedback .el-button--text {
+    color: #909399;
+}
+
+.chat-message-feedback .el-button--text:hover {
+    color: #409EFF;
+}
+
+.chat-message-feedback .el-button--success {
+    background-color: #67C23A;
+    border-color: #67C23A;
+    color: #FFFFFF;
+}
+
+.chat-message-feedback .el-button--danger {
+    background-color: #F56C6C;
+    border-color: #F56C6C;
+    color: #FFFFFF;
+}
+
+/* 优化对话消息的响应式设计 */
+@media (max-width: 768px) {
+    .chat-message-content-wrapper {
+        max-width: 85%;
+    }
+    
+    .chat-message-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+        margin: 0 8px;
+    }
+}
+
+/* 对话消息的hover效果 */
+.chat-message-feedback {
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.chat-message-item:hover .chat-message-feedback {
+    opacity: 1;
+}
+
+/* 优化markdown内容在对话中的显示 */
+.chat-message-content h1,
+.chat-message-content h2,
+.chat-message-content h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.chat-message-content h1 {
+    font-size: 18px;
+}
+
+.chat-message-content h2 {
+    font-size: 16px;
+}
+
+.chat-message-content h3 {
+    font-size: 14px;
+}
+
+.chat-message-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+}
+
+.chat-message-content table th,
+.chat-message-content table td {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 6px 8px;
+    text-align: left;
+}
+
+.chat-message-user .chat-message-content table th,
+.chat-message-user .chat-message-content table td {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.chat-message-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 8px 0;
+}
+
+/* 修复对话框滚动条问题 */
+.tacticalFormBox {
+    /* 确保表单内容不会导致对话框超出视口 */
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+}
+
+/* 确保对话框主体不会超出视口 */
+.el-dialog {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+}
+
+.el-dialog__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    /* 移除可能导致滚动条的 margin-bottom */
+    margin-bottom: 0;
+}
+
+.el-dialog__footer {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    border-top: 1px solid #e4e7ed;
+    /* 移除可能导致滚动条的 margin-bottom */
+    margin-bottom: 0;
+}
+
+/* 继续聊天对话框的特殊样式 */
+.el-dialog[aria-label*="继续聊天"] .el-dialog__body {
+    max-height: calc(90vh - 120px);
+    overflow-y: auto;
+}
+
+.el-dialog[aria-label*="继续聊天"] .el-dialog__body .tacticalFormBox {
+    max-height: none;
+    overflow-y: visible;
+}
+
+
+

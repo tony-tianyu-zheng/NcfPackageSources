@@ -1,0 +1,1871 @@
+﻿@page
+@model Senparc.Xncf.AgentsManager.Areas.AgentsManager.Pages.Index
+@using Senparc.Xncf.AgentsManager.Models.DatabaseModel
+@{
+    ViewData["Title"] = "AgentsManager 首页";
+    Layout = "_Layout_Vue";
+}
+@section Style {
+    <link href="~/css/AgentsManager/fontawesome/all.min.css" rel="stylesheet" />
+    <link href="~/css/AgentsManager/index.css" rel="stylesheet" />
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+}
+
+@section breadcrumbs {
+    <el-breadcrumb-item>扩展模块</el-breadcrumb-item>
+    <el-breadcrumb-item>Agents 管理模块</el-breadcrumb-item>
+    <el-breadcrumb-item>首页</el-breadcrumb-item>
+}
+
+<el-tabs v-model="tabsActiveName" class="pageTabs" @@tab-click="handleTabsClick">
+    <el-tab-pane label="智能体" name="first">
+        <div class="tabPane-container">
+            @* 侧边 *@
+            <div class="sidebar-container">
+                <div class="sidebar-head-container">
+                    <div class="df-wn flex-ac flex-jsb sidebar-title-row">
+                        <div class="sidebar-titleRow-title text-ellipsis">智能体列表</div>
+                        <div class="sidebar-titleRow-icon df-wn flex-ac flex-jc"
+                            @@click="handleElVisibleOpenBtn('drawerAgent')">
+                            <i class="el-icon-plus"></i>
+                        </div>
+                    </div>
+                    <div class="df-wn flex-ac flex-jsb sidebar-search-row">
+                        <el-input v-model="agentQueryList.filter" placeholder="请输入名称搜索" suffix-icon="el-icon-search"
+                            class="sidebar-searchRow-input" @@change="handleFilterChange($event,'agent')"></el-input>
+                        <el-popover placement="bottom" width="90" trigger="click" v-model="agentFCPVisible" popper-class="filter-popover">
+                            <div class="popover-filterCriteria">
+                                <div class="sortRow" @@click="handleFilterCriteria('agent','timeSort')">
+                                    <span class="sortRowText">按时间排序</span>
+                                    <div class="sortRowIconBox">
+                                        <i class="el-icon-caret-top sortRowIconTriangle"
+                                            :class="{'sortRowIconActive':agentQueryList.timeSort}"></i>
+                                        <i class="el-icon-caret-bottom sortRowIconTriangle"
+                                            :class="{'sortRowIconActive':!agentQueryList.timeSort}"></i>
+                                    </div>
+                                </div>
+                                <div class="sortRow sortRowDivision" style="margin-top: 5px; cursor: auto;">
+                                    <span class="sortRowText">选择状态</span>
+                                </div>
+                                <div v-for="(fitem,findex) in agentFilterCriteria" :key="findex" class="sortRow"
+                                    @@click="handleFilterCriteria('agent',fitem.value)">
+                                    <span class="sortRowText">{{ fitem.label }}</span>
+                                    <i v-if="fitem.checked" class="el-icon-check sortRowIcon"></i>
+                                </div>
+                            </div>
+                            <i slot="reference" class="el-icon-more sidebar-searchRow-icon"></i>
+                        </el-popover>
+                    </div>
+                </div>
+                <el-scrollbar class="sidebar-main-container" wrap-class="scrollbar-wrapper">
+                    <template v-if="agentList&&agentList.length">
+                        <div class="sidebar-agentitem text-ellipsis"
+                            :class="{'sidebar-agentitem_active':scrollbarAgentIndex === ''}"
+                            @@click="handleAgentViewAll">
+                            全部智能体
+                        </div>
+                        <div v-for="(item,index) in agentList" :key="item.id" class="sidebar-agentitem text-ellipsis"
+                            :class="{'sidebar-agentitem_active':scrollbarAgentIndex === item.id}" :title="item.name"
+                            @@click="handleAgentView(item,index)">
+                            {{ item.name }}
+                        </div>
+                    </template>
+                    <div v-else class="df-wn flex-ac flex-jc emptyData"
+                        style="flex-grow: 1;font-size: 14px;color: #5e6d82;margin-top:150px;">暂无数据</div>
+                </el-scrollbar>
+            </div>
+            @* 主体内容 *@
+            <div class="main-container"
+                :class="[scrollbarAgentIndex === ''? 'agent-container':'agentDetails-container']">
+                @* 智能体列表 *@
+                <template v-if="scrollbarAgentIndex === ''">
+                    <div class="agent-view-mode-row">
+                        <el-radio-group v-model="agentListViewMode" size="mini" @@change="handleAgentListViewModeChange">
+                            <el-radio-button label="panel">面板视图</el-radio-button>
+                            <el-radio-button label="three">3D视图</el-radio-button>
+                        </el-radio-group>
+                    </div>
+                    <el-scrollbar v-if="agentListViewMode === 'panel'" class="sidebar-agent-container" wrap-class="scrollbar-wrapper">
+                        <div ref="agentElListBox" class="agent-listWrap">
+                            <div v-for="(aitem,aindex) in agentList" :key="aindex" class="agent-cardBox">
+                                <div class="agentCard-statebox" :class="[getStatusColor(aitem,'1')]">
+                                    {{ getStatusText(aitem,'1') }}
+                                </div>
+                                <div class="agentCard-upperHalfbox">
+                                    <div class="df-wn flex-ac flex-jc avatarBox">
+                                        <img :src="aitem.avastar | showAvatar" alt="" class="upperHalfbox_avatar">
+                                    </div>
+                                    <div class="upperHalfbox_describe_title text-ellipsis" :title="aitem.name">{{
+                                        aitem.name }}</div>
+                                </div>
+                                <div class="agentCard-middleHalfbox text-ellipsis-2line" :title="aitem.description">{{
+                                    aitem.description }}
+                                </div>
+                                <div class="agentCard-lowerHalfbox">
+                                    <div class="lowerHalfbox_label">参加中</div>
+                                    <div class="lowerHalfbox_quantity">{{ aitem.chattingCount }}</div>
+                                    <div class="lowerHalfbox_label">评分</div>
+                                    <div class="lowerHalfbox_score">{{ aitem.score }}</div>
+                                    <div class="lowerHalfbox_operation"
+                                        @@click="handleEditDrawerOpenBtn('drawerAgent',aitem)">编辑
+                                    </div>
+                                    <div class="lowerHalfbox_operation" @@click="handleAgentView(aitem,aindex)">详情</div>
+                                    <div class="lowerHalfbox_operation" @@click="handleAgentDelete(aitem)">删除</div>
+                                </div>
+                            </div>
+                            <div v-for="fitem in fillCardNum" :key="fitem" style="flex-grow: 1;flex-basis: 315px;">
+                            </div>
+                            <div v-if="agentList.length === 0" class="df-wn flex-ac flex-jc emptyData"
+                                style="flex-grow: 1;font-size: 14px;color: #5e6d82;margin-top:150px;">暂无数据</div>
+                        </div>
+
+                    </el-scrollbar>
+                    <div v-else class="agent-3d-wrap">
+                        <div class="agent-3d-controls">
+                            <el-select v-model="agentGraphFilterGroupId" size="mini" clearable placeholder="全部组" @@change="handleAgentGraphFilterChange">
+                                <el-option v-for="item in agentGraphGroupOptions" :key="item.id" :label="item.name" :value="item.id"></el-option>
+                            </el-select>
+                            <el-select v-model="agentGraphFilterTaskStatuses" size="mini" multiple collapse-tags placeholder="任务状态" @@change="handleAgentGraphFilterChange">
+                                <el-option label="等待" :value="0"></el-option>
+                                <el-option label="聊天中" :value="1"></el-option>
+                                <el-option label="暂停" :value="2"></el-option>
+                                <el-option label="完成" :value="3"></el-option>
+                                <el-option label="取消" :value="4"></el-option>
+                            </el-select>
+                            <el-checkbox v-model="agentGraphShowOnlyActiveGroup" @@change="handleAgentGraphFilterChange">仅运行中组</el-checkbox>
+                            <el-select v-model="quickJumpGroupId" size="mini" clearable filterable placeholder="快速进入组">
+                                <el-option v-for="item in quickJumpGroupOptions" :key="'qg-'+item.id" :label="item.name" :value="item.id"></el-option>
+                            </el-select>
+                            <el-button size="mini" type="primary" plain @@click="handleQuickJumpGroup">进入组</el-button>
+                            <el-select v-model="quickJumpTaskId" size="mini" clearable filterable placeholder="快速进入任务">
+                                <el-option v-for="item in quickJumpTaskOptions" :key="'qt-'+item.id" :label="item.name" :value="item.id"></el-option>
+                            </el-select>
+                            <el-button size="mini" type="success" plain @@click="handleQuickJumpTask">进入任务</el-button>
+                        </div>
+                        <div class="agent-3d-tip">悬停 Group 柱体可高亮组成员；点击 Group 可锁定/取消锁定；顶部数字展示该组运行任务状态统计。</div>
+                        <div class="agent-3d-legend">
+                            <span class="legend-item"><i class="legend-dot waiting"></i>等待</span>
+                            <span class="legend-item"><i class="legend-dot chatting"></i>聊天中</span>
+                            <span class="legend-item"><i class="legend-dot paused"></i>暂停</span>
+                            <span class="legend-item"><i class="legend-dot finished"></i>完成</span>
+                            <span class="legend-item"><i class="legend-dot cancelled"></i>取消</span>
+                        </div>
+                        <pre class="agent-3d-debug">{{ agentGraphDebugText }}</pre>
+                        <div ref="agent3dContainer" class="agent-3d-canvas"></div>
+                    </div>
+                </template>
+                @* 智能体详情 *@
+                <template v-else-if="agentDetails">
+                    <div class="df-wn flex-ac flex-js agentDetails-head">
+                        <div class="df-wn flex-ac flex-js agentDetails-head-item1">
+                            <div class="df-wn flex-ac flex-jc avatarBox">
+                                <img :src="agentDetails.agentTemplateDto.avastar | showAvatar" alt="">
+                            </div>
+                            <div class="df-wn flex-dc namebox itemBox">
+                                <div class="name text-ellipsis">
+                                    {{ agentDetails.agentTemplateDto.name }}
+                                </div>
+                                <div class="btn" @@click="handleEditDrawerOpenBtn('drawerAgent',agentDetails)">
+                                    编辑
+                                </div>
+                            </div>
+                        </div>
+                        <div class="df-wn flex-dc flex-jsb agentDetails-head-item2">
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label" style="width: 80px;">参与组</span>
+                                <span class="numerical">{{ agentDetails.participationGroup || 0 }}</span>
+                            </div>
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label" style="width: 80px;">参与任务</span>
+                                <span class="numerical">{{ agentDetails.participationInTasks || 0 }}</span>
+                            </div>
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label" style="width: 80px;">运行中任务</span>
+                                <span class="numerical">{{ agentDetails.agentTemplateDto.chattingCount || 0 }}</span>
+                            </div>
+                        </div>
+                        <div class="df-wn flex-dc flex-jsb agentDetails-head-item3">
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">靶场:</span>
+                                <span class="value">
+                                    {{ handlePromptShowName('1',agentDetails) }}
+                                </span>
+                            </div>
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">靶道:</span>
+                                <span class="value">
+                                    {{ handlePromptShowName('2',agentDetails) }}
+                                </span>
+                                <span class="btnText"
+                                    @@click="jumpPromptRange('promptRange',agentDetails.promptItemDto)">打靶</span>
+                            </div>
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">模型:</span>
+                                <span class="value">{{ agentDetails.aiModelDto ? agentDetails.aiModelDto.deploymentName
+                                    : '' }}</span>
+                                <span class="btnText"
+                                    @@click="jumpPromptRange('model',agentDetails.aiModelDto)">管理AI模型</span>
+                            </div>
+                        </div>
+                        <div class="df-wn flex-dc flex-jsb agentDetails-head-item4">
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">模型参数</span>
+                                <span class="btnText"
+                                    @@click="jumpPromptRange('modelParameter',agentDetails.promptItemDto)">详情</span>
+                            </div>
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">模型评分:</span>
+                                <span class="value">{{ agentDetails.promptItemDto ?
+                                    agentDetails.promptItemDto.evalAvgScore : '' }}</span>
+                            </div>
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">状态:</span>
+                                <span class="value">{{ getStatusText(agentDetails,'1') }}</span>
+                                <span class="btnText"
+                                    :style="{'color': agentDetails.agentTemplateDto.enable ? '#F56C6C' : '#2a82e4' }"
+                                    @@click="setAgentState('stop', agentDetails)">{{
+                                    agentDetails.agentTemplateDto.enable ? '停用' : '启用' }}</span>
+                                <span class="btnText" style="color: #F56C6C; margin-left: 10px;"
+                                    @@click="handleAgentDelete(agentDetails)">删除</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="df-wn agentDetails-main">
+                        <div class="agentDetails-main-left">
+                            <el-tabs v-model="agentDetailsTabsActiveName" class="pageTabs"
+                                @@tab-click="handleAgentDetailsTabsClick">
+                                <el-tab-pane label="组" name="first">
+                                    <div class="agentDetails-main-left-list">
+                                        <div class="agentDetails-main-left-list-filter">
+                                            <el-input v-model="agentDetailsGroupQueryList.filter" placeholder="请输入名称搜索"
+                                                suffix-icon="el-icon-search"
+                                                @@change="handleFilterChange($event,'agentGroup')"></el-input>
+                                        </div>
+                                        <el-scrollbar class="sidebar-agentDetails-main-left"
+                                            wrap-class="scrollbar-wrapper">
+                                            <template v-if="agentDetailsGroupList&&agentDetailsGroupList.length">
+                                                <div v-for="(item,index) in agentDetailsGroupList" :key="index"
+                                                    class="sidebar-agentitem text-ellipsis"
+                                                    :class="{'sidebar-agentitem_active':agentDetailsGroupIndex === index}"
+                                                    :title="item.name"
+                                                    @@click="handleGroupView('agentGroup',item,index)">
+                                                    {{ item.name }}
+                                                </div>
+                                            </template>
+                                            <div v-else class="df-wn flex-ac flex-jc emptyData"
+                                                style="flex-grow: 1;font-size: 14px;color: #5e6d82;margin-top:150px;">
+                                                暂无数据</div>
+                                        </el-scrollbar>
+                                    </div>
+                                </el-tab-pane>
+                                <el-tab-pane label="任务" name="second">
+                                    <div class="agentDetails-main-left-list">
+                                        <div class="agentDetails-main-left-list-filter">
+                                            <el-input v-model="agentDetailsTaskQueryList.filter" placeholder="请输入名称搜索"
+                                                suffix-icon="el-icon-search"
+                                                @@change="handleFilterChange($event,'agentTask')"></el-input>
+                                        </div>
+                                        <el-scrollbar class="sidebar-agentDetails-main-left"
+                                            wrap-class="scrollbar-wrapper">
+                                            <template v-if="agentDetailsTaskList&&agentDetailsTaskList.length">
+                                                <div v-for="(item,index) in agentDetailsTaskList" :key="index"
+                                                    class="sidebar-agentitem text-ellipsis"
+                                                    :class="{'sidebar-agentitem_active':agentDetailsTaskIndex === index}"
+                                                    :title="item.name" @@click="handleTaskView('agentTask',item,index)">
+                                                    {{ item.name }}
+                                                </div>
+                                            </template>
+                                            <div v-else class="df-wn flex-ac flex-jc emptyData"
+                                                style="flex-grow: 1;font-size: 14px;color: #5e6d82;margin-top:150px;">
+                                                暂无数据</div>
+                                        </el-scrollbar>
+                                    </div>
+                                </el-tab-pane>
+                            </el-tabs>
+                        </div>
+                        <div class="agentDetails-main-right">
+                            <template v-if="agentDetailsTabsActiveName === 'first'">
+                                @* 组详情 *@
+                                <template v-if="agentDetailsGroupShowType === '1'">
+                                    <div class="df-wn flex-ac flex-js groupInfoRow">
+                                        <template
+                                            v-if="agentDetailsGroupDetails&&agentDetailsGroupDetails.chatGroupDto">
+                                            <div class="groupInfoRow-name text-ellipsis"
+                                                :title="agentDetailsGroupDetails.chatGroupDto.name">{{
+                                                agentDetailsGroupDetails.chatGroupDto.name }}
+                                            </div>
+                                            <div class="df-wn groupInfoRow-operation">
+                                                <el-button type="danger" size="mini"
+                                                    @@click="setAgentState('delete',agentDetailsGroupDetails)">退出组</el-button>
+                                                <el-button type="primary" size="mini"
+                                                    @@click="handleElVisibleOpenBtn('drawerGroupStart',agentDetailsGroupDetails)">启动</el-button>
+                                                <el-button type="primary" size="mini"
+                                                    @@click="handleEditDrawerOpenBtn('drawerGroup',agentDetailsGroupDetails)">编辑</el-button>
+                                                <el-button type="primary" size="mini"
+                                                    @@click="handleTaskStartBatch('agentGroupTaskBatch',agentDetailsGroupDetails)">批量启动</el-button>
+                                                <el-button type="warning" size="mini"
+                                                    @@click="handleTaskForceStopBatch('agentGroupTaskBatch',agentDetailsGroupDetails)">批量停止</el-button>
+                                                <el-button type="danger" size="mini"
+                                                    @@click="handleTaskDeleteBatch('agentGroupTaskBatch',agentDetailsGroupDetails)">批量删除</el-button>
+                                            </div>
+                                        </template>
+                                    </div>
+                                    <div class="df-wn flex-ac groupInfoRow-info">
+                                        <template
+                                            v-if="agentDetailsGroupDetails&&agentDetailsGroupDetails.chatGroupDto">
+                                            <div class="itembox">任务数: {{
+                                                agentDetailsGroupDetails.chatGroupDto.numberTasks
+                                                }}
+                                            </div>
+                                            <div class="itembox" @@click="viewAgentParameters('agentGroupTaskAdmin')">群主: {{
+                                                agentDetailsGroupDetails.chatGroupDto.adminAgentTemplateName }}</div>
+                                            <div class="itembox" @@click="viewAgentParameters('agentGroupTaskEnter')">对接人: {{
+                                                agentDetailsGroupDetails.chatGroupDto.enterAgentTemplateName }}</div>
+                                            <div class="itembox df-wn flex-ac">
+                                                <span style="margin-right: 10px;">组成员：</span>
+                                                <div v-for="(v,i) in displayedAvatars(agentDetailsGroupDetails.agentTemplateDtoList)"
+                                                    :key="v.id" class="df-wn flex-ac flex-jc avatarBox"
+                                                    :style="{zIndex:100-i}" @@click="viewAgentParameters('agentGroupTask')">
+                                                    <img :src="v.avastar | showAvatar" alt="">
+                                                </div>
+                                                <div v-if="exceededCount(agentDetailsGroupDetails.agentTemplateDtoList)"
+                                                    class="more-avatars" @@click="viewAgentParameters('agentGroupTask')">
+                                                    +{{ exceededCount(agentDetailsGroupDetails.agentTemplateDtoList) }}
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                    <el-table ref="agentDetailsGroupTaskList" :data="agentDetailsGroupTaskList"
+                                        key="agentDetailsGroupTaskList" :height="`calc(100vh - 458px)`"
+                                        style="width: 100%;" @@selection-change="handleAgentGroupTaskSelectionChange">
+                                        <el-table-column type="selection" width="30"></el-table-column>
+                                        <el-table-column prop="name" label="运行任务" min-width="170" show-overflow-tooltip>
+                                            <template slot-scope="{ row }">
+                                                <i :class="[taskStateIcon[row.status],taskStateColor[row.status]]"></i>
+                                                <span>{{ row.name }}</span>
+                                            </template>
+                                        </el-table-column>
+                                        <el-table-column label="开始时间" min-width="100">
+                                            <template slot-scope="{ row }">
+                                                {{ row.startTime | showFormatDate }}
+                                            </template>
+                                        </el-table-column>
+                                        <el-table-column label="持续时长" width="100">
+                                            <template slot-scope="{ row }">
+                                                {{ calculateDuration(row.startTime,row.endTime) }}
+                                            </template>
+                                        </el-table-column>
+                                        <el-table-column prop="modelName" label="模型名称" min-width="100"
+                                            show-overflow-tooltip>
+                                            <template slot-scope="{ row }">
+                                                {{ row.modelName }}
+                                            </template>
+                                        </el-table-column>
+                                        <el-table-column prop="promptCommand" label="任务描述" min-width="130"
+                                            show-overflow-tooltip>
+                                            <template slot-scope="{ row }">
+                                                {{ row.promptCommand }}
+                                            </template>
+                                        </el-table-column>
+                                        <el-table-column fixed="right" label="操作" width="350">
+                                            <template slot-scope="{ row }">
+                                                <el-button type="primary" size="mini"
+                                                    @@click="viewAgentParameters('agentGroupTask')">智能体参数</el-button>
+                                                <el-button type="primary" size="mini"
+                                                    @@click="handleTaskView('agentGroupTask', row)">详情</el-button>
+                                                <el-button type="primary" size="mini"
+                                                    @@click="handleTaskAgain('agentGroupTask', row)">再次执行</el-button>
+                                                <el-button type="warning" size="mini"
+                                                    @@click="handleTaskForceStop('agentGroupTask', row)">强制停止</el-button>
+                                                <el-button type="danger" size="mini"
+                                                    @@click="handleTaskDelet('agentGroupTask', row)">删除</el-button>
+                                            </template>
+                                        </el-table-column>
+                                    </el-table>
+                                </template>
+                                @* 任务详情 *@
+                                <template v-else-if="agentDetailsGroupShowType === '2'">
+                                    <div class="df-wn flex-ac flex-js task-header">
+                                        <template v-if="agentDetailsGroupDetailsTaskDetails">
+                                            <div class="task-header_left">
+                                                <div class="df-wn flex-ac backgroupbox" style="top: -11px;"
+                                                    @@click="returnGroup('agentGroupTask')">
+                                                    <i class="icon fas fa-reply"></i>
+                                                    @* <span class="text">返回</span> *@
+                                                </div>
+                                                <div class="task-header1 text-ellipsis"
+                                                    :title="agentDetailsGroupDetailsTaskDetails.name">
+                                                    {{ agentDetailsGroupDetailsTaskDetails.name }}
+                                                </div>
+                                                <div class="task-header2" style="flex-shrink: 0;">
+                                                    <i
+                                                        :class="[taskStateIcon[agentDetailsGroupDetailsTaskDetails.status],taskStateColor[agentDetailsGroupDetailsTaskDetails.status]]"></i>
+                                                    {{
+                                                    taskStateText[agentDetailsGroupDetailsTaskDetails.status] }}
+                                                </div>
+                                            </div>
+                                            <div class="task-header_right">
+                                                <el-button type="primary" size="mini"
+                                                    @@click="viewAgentParameters('agentGroupTask')">智能体参数</el-button>
+                                                <el-button type="primary" size="mini"
+                                                    @@click="handleTaskAgain('agentGroupTask',agentDetailsGroupDetailsTaskDetails)">再次执行</el-button>
+                                                <el-button type="warning" size="mini"
+                                                    @@click="handleTaskForceStop('agentGroupTask',agentDetailsGroupDetailsTaskDetails)">强制停止</el-button>
+                                            </div>
+                                        </template>
+                                    </div>
+                                    @*
+                                    calculateDuration(agentDetailsGroupDetailsTaskDetails.startTime,agentDetailsGroupDetailsTaskDetails.endTime)
+                                    *@
+                                    <div class="df flex-ac flex-jc task-info">
+                                        <template v-if="agentDetailsGroupDetailsTaskDetails">
+                                            <div class="itembox">
+                                                <div class="lable">任务开始时间:</div>
+                                                <div class="value">{{ agentDetailsGroupDetailsTaskDetails.startTime |
+                                                    showFormatDate }}
+                                                </div>
+                                            </div>
+                                            <div class="itembox">
+                                                <div class="lable">模型:</div>
+                                                <div class="value">{{ agentDetailsGroupDetailsTaskDetails.modelName }}
+                                                </div>
+                                            </div>
+                                            <div class="itembox">
+                                                <div class="lable">任务描述:</div>
+                                                <div class="value">
+                                                    <span class="text-ellipsis">{{ agentDetailsGroupDetailsTaskDetails.promptCommand }}</span>
+                                                    @* 详情 type="primary" *@
+                                                    <el-button type="text" size="mini"
+                                                        @@click="viewTaskDescription(agentDetailsGroupDetailsTaskDetails)">详情</el-button>
+                                                </div>
+                                            </div>
+                                            <div class="itembox">
+                                                <div class="lable">任务结束时间:</div>
+                                                <div class="value">{{ agentDetailsGroupDetailsTaskDetails.endTime |
+                                                    showFormatDate }}</div>
+                                            </div>
+                                            <div class="itembox">
+                                                <div class="lable">打分:</div>
+                                                <div class="value">{{ agentDetailsGroupDetailsTaskDetails.score }}</div>
+                                            </div>
+                                            <div class="itembox">
+                                                <div class="lable">任务评价:</div>
+                                                <div class="value">
+                                                    @* 编辑 type="primary" *@
+                                                    <el-button type="text" size="mini"
+                                                        @@click="taskEvaluation(agentDetailsGroupDetailsTaskDetails)">编辑</el-button>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                    <div class="df-wn task-main">
+                                        <div class="taskmain-record">
+                                            <el-scrollbar ref="agentDetailsGroupTaskHistoryScrollbar"
+                                                class="sidebar-taskrecord-container" wrap-class="scrollbar-wrapper">
+                                                <div class="df-wn flex-dc taskrecord-listWrap">
+                                                    <div v-for="ritem in agentDetailsGroupTaskHistoryList"
+                                                        :key="ritem.id" v-show="!agentGroupTaskMemberfilter || agentGroupTaskMemberfilterList.includes(ritem.fromAgentTemplateId)" class="taskrecord-listWrap-item">
+                                                        <div class="taskrecord-listWrap-item-head">
+                                                            <span class="df-wn flex-ac flex-jc avatarBox">
+                                                                <img :src="getTaskSenderInfo('agentGroupTask',ritem.fromAgentTemplateId).avastar | showAvatar"
+                                                                    alt="">
+                                                            </span>
+                                                            <span class="name">{{
+                                                                getTaskSenderInfo('agentGroupTask',ritem.fromAgentTemplateId).name
+                                                                }}</span>
+                                                            <span class="time">{{ ritem.addTime | showFormatDate
+                                                                }}</span>
+                                                        </div>
+                                                        <task-html-renderer :content="ritem.messageHtml" />
+                                                    </div>
+                                                </div>
+                                            </el-scrollbar>
+                                        </div>
+                                        <div class="taskmain-members">
+                                            <template
+                                                v-if="agentDetailsGroupDetails && agentDetailsGroupDetails.agentTemplateDtoList">
+                                                <el-input v-model="agentGroupTaskMemberfilter" placeholder="请输入名称搜索" suffix-icon="el-icon-search" style="margin-bottom: 15px;" @@input="handleTaskFilterChange($event,'agentGroupTask')"></el-input>
+                                                <div class="taskmain-members-title">
+                                                    机器人·{{ agentDetailsGroupDetails.agentTemplateDtoList ?
+                                                    agentDetailsGroupDetails.agentTemplateDtoList.length : 0 }}
+                                                </div>
+                                                <el-scrollbar class="sidebar-taskmembers-container"
+                                                    wrap-class="scrollbar-wrapper">
+                                                    <div class="df-wn flex-dc taskmain-members-listWrap">
+                                                        <div v-for="mitem in agentDetailsGroupDetails.agentTemplateDtoList"
+                                                            :key="mitem.id" v-show="mitem.name.includes(agentGroupTaskMemberfilter)" class="taskmain-members-listWrap-item">
+                                                            <div class="df-wn flex-ac flex-jc avatarBox">
+                                                                <img :src="mitem.avastar | showAvatar" alt="">
+                                                            </div>
+                                                            <span class="name text-ellipsis">{{ mitem.name }}</span>
+                                                        </div>
+                                                    </div>
+                                                </el-scrollbar>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                            <template v-if="agentDetailsTabsActiveName === 'second'">
+                                <div class="df-wn flex-ac flex-js task-header">
+                                    <template v-if="agentDetailsTaskDetails">
+                                        <div class="task-header_left">
+                                            <div class="task-header1 text-ellipsis"
+                                                :title="agentDetailsTaskDetails.name">
+                                                {{ agentDetailsTaskDetails.name }}
+                                            </div>
+                                            <div class="task-header2" style="flex-shrink: 0;">
+                                                <i
+                                                    :class="[taskStateIcon[agentDetailsTaskDetails.status],taskStateColor[agentDetailsTaskDetails.status]]"></i>
+                                                {{ taskStateText[agentDetailsTaskDetails.status] }}
+                                            </div>
+                                        </div>
+                                        <div class="task-header_right">
+                                            <el-button type="primary" size="mini"
+                                                @@click="viewAgentParameters('agentTask')">智能体参数</el-button>
+                                            <el-button type="primary" size="mini"
+                                                @@click="handleTaskAgain('agentTask',agentDetailsTaskDetails)">再次执行</el-button>
+                                        </div>
+                                    </template>
+                                </div>
+                                @* calculateDuration(agentDetailsTaskDetails.startTime,agentDetailsTaskDetails.endTime)
+                                *@
+                                <div class="df flex-ac flex-jc task-info">
+                                    <template v-if="agentDetailsTaskDetails">
+                                        <div class="itembox">
+                                            <div class="lable">任务开始时间:</div>
+                                            <div class="value">{{ agentDetailsTaskDetails.startTime | showFormatDate }}
+                                            </div>
+                                        </div>
+                                        <div class="itembox">
+                                            <div class="lable">模型:</div>
+                                            <div class="value">{{ agentDetailsTaskDetails.modelName }}</div>
+                                        </div>
+                                        <div class="itembox">
+                                            <div class="lable">任务描述:</div>
+                                            <div class="value">
+                                                <span class="text-ellipsis">{{ agentDetailsTaskDetails.promptCommand }}</span>
+                                                @* 详情 type="primary" *@
+                                                <el-button type="text" size="mini"
+                                                    @@click="viewTaskDescription(agentDetailsTaskDetails)">详情</el-button>
+                                            </div>
+                                        </div>
+                                        <div class="itembox">
+                                            <div class="lable">任务结束时间:</div>
+                                            <div class="value">{{ agentDetailsTaskDetails.endTime | showFormatDate }}
+                                            </div>
+                                        </div>
+                                        <div class="itembox">
+                                            <div class="lable">打分:</div>
+                                            <div class="value">{{ agentDetailsTaskDetails.score }}</div>
+                                        </div>
+                                        <div class="itembox">
+                                            <div class="lable">任务评价:</div>
+                                            <div class="value">
+                                                @* 编辑 type="primary" *@
+                                                <el-button type="text" size="mini"
+                                                    @@click="taskEvaluation(agentDetailsTaskDetails)">编辑</el-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="df-wn task-main">
+                                    <div class="taskmain-record">
+                                        <el-scrollbar ref="agentDetailsTaskHistoryScrollbar"
+                                            class="sidebar-taskrecord-container" wrap-class="scrollbar-wrapper">
+                                            <div class="df-wn flex-dc taskrecord-listWrap">
+                                                <div v-for="ritem in agentDetailsTaskHistoryList" :key="ritem.id" v-show="!agentTaskMemberfilter || agentTaskMemberfilterList.includes(ritem.fromAgentTemplateId)"
+                                                    class="taskrecord-listWrap-item">
+                                                    <div class="taskrecord-listWrap-item-head">
+                                                        <span class="df-wn flex-ac flex-jc avatarBox">
+                                                            <img :src="getTaskSenderInfo('agentTask',ritem.fromAgentTemplateId).avastar | showAvatar"
+                                                                alt="">
+                                                        </span>
+                                                        <span class="name">{{
+                                                            getTaskSenderInfo('agentTask',ritem.fromAgentTemplateId).name
+                                                            }}</span>
+                                                        <span class="time">{{ ritem.addTime | showFormatDate }}</span>
+                                                    </div>
+                                                    <task-html-renderer :content="ritem.messageHtml" />
+                                                </div>
+                                            </div>
+                                        </el-scrollbar>
+                                    </div>
+                                    <div class="taskmain-members">
+                                        <el-input v-model="agentTaskMemberfilter" placeholder="请输入名称搜索" suffix-icon="el-icon-search" style="margin-bottom: 15px;" @@input="handleTaskFilterChange($event,'agentTask')"></el-input>
+                                        <div class="taskmain-members-title">
+                                            机器人·{{ agentDetailsTaskMemberList ? agentDetailsTaskMemberList.length : 0 }}
+                                        </div>
+                                        <el-scrollbar class="sidebar-taskmembers-container"
+                                            wrap-class="scrollbar-wrapper">
+                                            <div class="df-wn flex-dc taskmain-members-listWrap">
+                                                <div v-for="mitem in agentDetailsTaskMemberList" :key="mitem.id" v-show="mitem.name.includes(agentTaskMemberfilter)"
+                                                    class="taskmain-members-listWrap-item">
+                                                    <div class="df-wn flex-ac flex-jc avatarBox">
+                                                        <img :src="mitem.avastar | showAvatar" alt="">
+                                                    </div>
+                                                    <span class="name text-ellipsis">{{ mitem.name }}</span>
+                                                </div>
+                                            </div>
+                                        </el-scrollbar>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+                <div v-else class="df-wn flex-ac flex-jc emptyData"
+                    style="flex-grow: 1;font-size: 14px;color: #5e6d82;margin-top:150px;">暂无数据</div>
+            </div>
+        </div>
+    </el-tab-pane>
+    <el-tab-pane label="组" name="second">
+        <div class="tabPane-container">
+            @* 侧边 *@
+            <div class="sidebar-container">
+                <div class="sidebar-head-container">
+                    <div class="df-wn flex-ac flex-jsb sidebar-title-row">
+                        <div class="sidebar-titleRow-title text-ellipsis">组列表</div>
+                        <div class="sidebar-titleRow-icon df-wn flex-ac flex-jc"
+                            @@click="handleElVisibleOpenBtn('drawerGroup')">
+                            <i class="el-icon-plus"></i>
+                        </div>
+                    </div>
+                    <div class="df-wn flex-ac flex-jsb sidebar-search-row">
+                        <el-input v-model="groupQueryList.filter" placeholder="请输入名称搜索" suffix-icon="el-icon-search"
+                            class="sidebar-searchRow-input" @@change="handleFilterChange($event,'group')"></el-input>
+                        <el-popover placement="bottom" width="90" trigger="click" v-model="groupFCPVisible" popper-class="filter-popover">
+                            <div class="popover-filterCriteria">
+                                <div class="sortRow" @@click="handleFilterCriteria('group','timeSort')">
+                                    <span class="sortRowText">按时间排序</span>
+                                    <div class="sortRowIconBox">
+                                        <i class="el-icon-caret-top sortRowIconTriangle"
+                                            :class="{'sortRowIconActive':groupQueryList.timeSort}"></i>
+                                        <i class="el-icon-caret-bottom sortRowIconTriangle"
+                                            :class="{'sortRowIconActive':!groupQueryList.timeSort}"></i>
+                                    </div>
+                                </div>
+                                <div class="sortRow sortRowDivision" style="margin-top: 5px; cursor: auto;">
+                                    <span class="sortRowText">选择状态</span>
+                                </div>
+                                <div v-for="(fitem,findex) in groupFilterCriteria" :key="findex" class="sortRow"
+                                    @@click="handleFilterCriteria('group',fitem.value)">
+                                    <span class="sortRowText">{{ fitem.label }}</span>
+                                    <i v-if="fitem.checked" class="el-icon-check sortRowIcon"></i>
+                                </div>
+                            </div>
+                            <i slot="reference" class="el-icon-more sidebar-searchRow-icon"></i>
+                        </el-popover>
+                    </div>
+                </div>
+                <el-scrollbar class="sidebar-main-container" wrap-class="scrollbar-wrapper">
+                    @* :indent="20" *@
+                    @* <el-tree ref="groupElTree" :data="groupTreeData" :props="groupTreeDefaultProps"
+                    default-expand-all node-key="id" :expand-on-click-node="false"
+                    :filter-node-method="filterGroupTreeNode" class="group-tree">
+                    <span slot-scope="{ node, data }" class="df-wn flex-ac flex-js customGroupTreeNode"
+                    @@click="handleGroupTreeNodeClick(node,data,'group')">
+                    <i v-if="data.state" class="el-icon-success"></i>
+                    <span class="groupTreeNodeText text-ellipsis" :title="node.label">{{ node.label
+                    }}</span>
+                    </span>
+                    </el-tree> *@
+                    <template v-if="groupList&&groupList.length">
+                        <div class="sidebar-agentitem text-ellipsis"
+                        :class="{'sidebar-agentitem_active':scrollbarGroupIndex === ''}" @@click="handleGroupViewAll">
+                        全部组
+                    </div>
+                    <div v-for="(item,index) in groupList" :key="item.id" class="sidebar-agentitem text-ellipsis"
+                        :class="{'sidebar-agentitem_active':scrollbarGroupIndex === item.id}" :title="item.name"
+                        @@click="handleGroupView('group',item,index)">
+                        {{ item.name }}
+                    </div>
+                    </template>
+                    <div v-else class="df-wn flex-ac flex-jc emptyData"
+                        style="flex-grow: 1;font-size: 14px;color: #5e6d82;margin-top:150px;">暂无数据</div>
+                </el-scrollbar>
+            </div>
+            @* 主体内容 *@
+            <div class="main-container group-container">
+                @* 组全部 *@
+                <template v-if="groupShowType === '1'">
+                    <div class="df-wn flex-ac flex-js groupInfoRow">
+                        <div class="groupInfoRow-name text-ellipsis">
+                            全部组
+                        </div>
+                        <div class="df-wn groupInfoRow-operation">
+                            <el-button type="danger" size="mini" @@click="handleGroupDeleteBatch">批量删除</el-button>
+                        </div>
+                    </div>
+                    @* 255 *@
+                    <el-table ref="groupList" :data="groupList" key="groupList" :height="`calc(100vh - 300px)`"
+                        style="width: 100%;" @@selection-change="handleGroupSelectionChange">
+                        <el-table-column type="selection" width="30"></el-table-column>
+                        <el-table-column prop="name" label="组名称" min-width="170" show-overflow-tooltip>
+                            <template slot-scope="{ row }">
+                                @* row.enable row.state *@
+                                @* <i class="el-icon-success"></i> *@
+                                <span>{{ row.name }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column prop="numberTasks" label="任务数" width="100">
+                        </el-table-column>
+                        <el-table-column prop="lastUpdateTime" label="最近运行时间" min-width="110">
+                            <template slot-scope="{ row }">
+                                {{ row.lastUpdateTime | showFormatDate }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column prop="adminAgentTemplateName" label="群主" min-width="100">
+                            <template slot-scope="{ row }">
+                                {{ row.adminAgentTemplateName }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column prop="enterAgentTemplateName" label="对接人" min-width="100">
+                            <template slot-scope="{ row }">
+                                {{ row.enterAgentTemplateName }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column fixed="right" label="操作" width="290">
+                            <template slot-scope="{ row,$index }">
+                                <el-button type="primary" size="mini"
+                                    @@click="handleElVisibleOpenBtn('drawerGroupStart',row)">启动</el-button>
+                                <el-button type="primary" size="mini"
+                                    @@click="handleEditDrawerOpenBtn('drawerGroup',row)">编辑</el-button>
+                                <el-button type="primary" size="mini"
+                                    @@click="handleGroupView('groupTable',row,$index)">详情</el-button>
+                                <el-button type="danger" size="mini"
+                                    @@click="handleGroupDelete('groupTable',row)">删除</el-button>
+                            </template>
+                        </el-table-column>
+                    </el-table>
+                </template>
+                @* 组详情 *@
+                <template v-else-if="groupShowType === '2'">
+                    <div class="df-wn flex-ac flex-js groupInfoRow">
+                        <template v-if="groupDetails&&groupDetails.chatGroupDto">
+                            <div class="groupInfoRow-name text-ellipsis" :title="groupDetails.chatGroupDto.name">{{
+                                groupDetails.chatGroupDto.name }}
+                            </div>
+                            <div class="df-wn  groupInfoRow-operation">
+                                <el-button type="primary" size="mini"
+                                    @@click="handleElVisibleOpenBtn('drawerGroupStart',groupDetails)">启动</el-button>
+                                <el-button type="primary" size="mini"
+                                    @@click="handleEditDrawerOpenBtn('drawerGroup',groupDetails)">编辑</el-button>
+                                <el-button type="primary" size="mini"
+                                    @@click="handleTaskStartBatch('groupTaskBatch',groupDetails)">批量启动</el-button>
+                                <el-button type="warning" size="mini"
+                                    @@click="handleTaskForceStopBatch('groupTaskBatch',groupDetails)">批量停止</el-button>
+                                <el-button type="danger" size="mini"
+                                    @@click="handleTaskDeleteBatch('groupTaskBatch',groupDetails)">批量删除</el-button>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="df-wn flex-ac groupInfoRow-info">
+                        <template v-if="groupDetails&&groupDetails.chatGroupDto">
+                            <div class="itembox">任务数: {{ groupDetails.chatGroupDto.numberTasks }}
+                            </div>
+                            <div class="itembox" @@click="viewAgentParameters('groupTaskAdmin')">群主: {{ groupDetails.chatGroupDto.adminAgentTemplateName }}</div>
+                            <div class="itembox" @@click="viewAgentParameters('groupTaskEnter')">对接人: {{ groupDetails.chatGroupDto.enterAgentTemplateName }}</div>
+                            <div class="itembox df-wn flex-ac">
+                                <span style="margin-right: 10px;">组成员：</span>
+                                <div v-for="(v,i) in displayedAvatars(groupDetails.agentTemplateDtoList)" :key="v.id"
+                                    class="df-wn flex-ac flex-jc avatarBox" :style="{zIndex:100-i}" @@click="viewAgentParameters('groupTask')">
+                                    <img :src="v.avastar | showAvatar" alt="">
+                                </div>
+                                <div v-if="exceededCount(groupDetails.agentTemplateDtoList)" class="more-avatars" @@click="viewAgentParameters('groupTask')">
+                                    +{{ exceededCount(groupDetails.agentTemplateDtoList) }}
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    <el-table ref="groupTaskList" :data="groupTaskList" key="groupTaskList"
+                        :height="`calc(100vh - 345px)`" style="width: 100%;"
+                        @@selection-change="handleGroupTaskSelectionChange">
+                        <el-table-column type="selection" width="30"></el-table-column>
+                        <el-table-column prop="name" label="运行任务" min-width="170" show-overflow-tooltip>
+                            <template slot-scope="{ row }">
+                                <i :class="[taskStateIcon[row.status],taskStateColor[row.status]]"></i>
+                                <span>{{ row.name }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="开始时间" min-width="100">
+                            <template slot-scope="{ row }">
+                                {{ row.startTime | showFormatDate }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="持续时长" width="100">
+                            <template slot-scope="{ row }">
+                                {{ calculateDuration(row.startTime,row.endTime) }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column prop="modelName" label="模型名称" min-width="100" show-overflow-tooltip>
+                            <template slot-scope="{ row }">
+                                {{ row.modelName }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column prop="promptCommand" label="任务描述" min-width="130" show-overflow-tooltip>
+                            <template slot-scope="{ row }">
+                                {{ row.promptCommand }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column fixed="right" label="操作" width="350">
+                            <template slot-scope="{ row }">
+                                <el-button type="primary" size="mini"
+                                    @@click="viewAgentParameters('groupTask')">智能体参数</el-button>
+                                <el-button type="primary" size="mini"
+                                    @@click="handleTaskView('groupTask', row)">详情</el-button>
+                                <el-button type="primary" size="mini"
+                                    @@click="handleTaskAgain('groupTask', row)">再次执行</el-button>
+                                <el-button type="warning" size="mini"
+                                    @@click="handleTaskForceStop('groupTask', row)">强制停止</el-button>
+                                <el-button type="danger" size="mini"
+                                    @@click="handleTaskDelet('groupTask', row)">删除</el-button>
+                            </template>
+                        </el-table-column>
+                    </el-table>
+                </template>
+                @* 任务详情 *@
+                <template v-else-if="groupShowType === '3'">
+                    <div class="df-wn flex-ac flex-js task-header">
+                        <template v-if="groupTaskDetails">
+                            <div class="task-header_left">
+                                <div class="df-wn flex-ac backgroupbox" @@click="returnGroup('groupTask')">
+                                    <i class="icon fas fa-reply"></i>
+                                    @* <span class="text">返回</span> *@
+                                </div>
+                                <div class="task-header1 text-ellipsis" :title="groupTaskDetails.name">
+                                    {{ groupTaskDetails.name }}
+                                </div>
+                                <div class="task-header2" style="flex-shrink: 0;">
+                                    <i
+                                        :class="[taskStateIcon[groupTaskDetails.status],taskStateColor[groupTaskDetails.status]]"></i>
+                                    {{ taskStateText[groupTaskDetails.status] }}
+                                </div>
+                            </div>
+                            <div class="task-header_right">
+                                <el-button type="primary" size="mini"
+                                    @@click="viewAgentParameters('groupTask')">智能体参数</el-button>
+                                <el-button type="primary" size="mini"
+                                    @@click="handleTaskAgain('groupTask',groupTaskDetails)">再次执行</el-button>
+                                <el-button type="warning" size="mini"
+                                    @@click="handleTaskForceStop('groupTask',groupTaskDetails)">强制停止</el-button>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="df flex-ac flex-jc task-info">
+                        <template v-if="groupTaskDetails">
+                            <div class="itembox">
+                                <div class="lable">任务开始时间:</div>
+                                <div class="value">{{ groupTaskDetails.startTime |
+                                    showFormatDate }}
+                                </div>
+                            </div>
+                            <div class="itembox">
+                                <div class="lable">模型:</div>
+                                <div class="value">{{ groupTaskDetails.modelName }}</div>
+                            </div>
+                            <div class="itembox">
+                                <div class="lable">任务描述:</div>
+                                <div class="value">
+                                    <span class="text-ellipsis">{{ groupTaskDetails.promptCommand }}</span>
+                                    @* 详情 type="primary" *@
+                                    <el-button type="text" size="mini"
+                                        @@click="viewTaskDescription(groupTaskDetails)">详情</el-button>
+                                </div>
+                            </div>
+                            <div class="itembox">
+                                <div class="lable">任务结束时间:</div>
+                                <div class="value">{{ groupTaskDetails.endTime |
+                                    showFormatDate }}</div>
+                            </div>
+                            <div class="itembox">
+                                <div class="lable">打分:</div>
+                                <div class="value">{{ groupTaskDetails.score }}</div>
+                            </div>
+                            <div class="itembox">
+                                <div class="lable">任务评价:</div>
+                                <div class="value">
+                                    @* 编辑 type="primary" *@
+                                    <el-button type="text" size="mini"
+                                        @@click="taskEvaluation(groupTaskDetails)">编辑</el-button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="df-wn task-main">
+                        <div class="taskmain-record">
+                            <el-scrollbar ref="groupTaskHistoryScrollbar" class="sidebar-taskrecord-container"
+                                wrap-class="scrollbar-wrapper">
+                                <div class="df-wn flex-dc taskrecord-listWrap">
+                                    <div v-for="ritem in groupTaskHistoryList" :key="ritem.id" v-show="!groupTaskMemberfilter || groupTaskMemberfilterList.includes(ritem.fromAgentTemplateId)"
+                                        class="taskrecord-listWrap-item">
+                                        <div class="taskrecord-listWrap-item-head">
+                                            <span class="df-wn flex-ac flex-jc avatarBox">
+                                                <img :src="getTaskSenderInfo('groupTask',ritem.fromAgentTemplateId).avastar | showAvatar"
+                                                    alt="">
+                                            </span>
+                                            <span class="name">{{
+                                                getTaskSenderInfo('groupTask',ritem.fromAgentTemplateId).name }}</span>
+                                            <span class="time">{{ ritem.addTime | showFormatDate }}</span>
+                                        </div>
+                                        <task-html-renderer :content="ritem.messageHtml" />
+                                    </div>
+                                </div>
+                            </el-scrollbar>
+                        </div>
+                        <div class="taskmain-members">
+                            <template v-if="groupDetails&&groupDetails.agentTemplateDtoList">
+                                <el-input v-model="groupTaskMemberfilter" placeholder="请输入名称搜索" suffix-icon="el-icon-search" style="margin-bottom: 15px;" @@input="handleTaskFilterChange($event,'groupTask')"></el-input>
+                                <div class="taskmain-members-title">
+                                    机器人·{{ groupDetails.agentTemplateDtoList.length }}
+                                </div>
+                                <el-scrollbar class="sidebar-taskmembers-container" wrap-class="scrollbar-wrapper">
+                                    <div class="df-wn flex-dc taskmain-members-listWrap">
+                                        <div v-for="mitem in groupDetails.agentTemplateDtoList" :key="mitem.id" v-show="mitem.name.includes(groupTaskMemberfilter)" class="taskmain-members-listWrap-item">
+                                            <div class="df-wn flex-ac flex-jc avatarBox">
+                                                <img :src="mitem.avastar | showAvatar" alt="">
+                                            </div>
+                                            <span class="name text-ellipsis">{{ mitem.name }}</span>
+                                        </div>
+                                    </div>
+                                </el-scrollbar>
+                            </template>
+
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </el-tab-pane>
+    <el-tab-pane label="任务" name="third">
+        <div class="tabPane-container">
+            @* 侧边 *@
+            <div class="sidebar-container">
+                <div class="sidebar-head-container">
+                    <div class="df-wn flex-ac flex-jsb sidebar-title-row">
+                        <div class="sidebar-titleRow-title text-ellipsis">任务列表</div>
+                    </div>
+                    <div class="df-wn flex-ac flex-jsb sidebar-search-row">
+                        <el-input v-model="taskQueryList.filter" placeholder="请输入名称搜索" suffix-icon="el-icon-search"
+                            class="sidebar-searchRow-input" @@change="handleFilterChange($event,'task')"></el-input>
+                        <el-popover placement="bottom" width="90" trigger="click" v-model="taskFCPVisible" popper-class="filter-popover">
+                            <div class="popover-filterCriteria">
+                                <div class="sortRow" @@click="handleFilterCriteria('task','timeSort')">
+                                    <span class="sortRowText">按时间排序</span>
+                                    <div class="sortRowIconBox">
+                                        <i class="el-icon-caret-top sortRowIconTriangle"
+                                            :class="{'sortRowIconActive':taskQueryList.timeSort}"></i>
+                                        <i class="el-icon-caret-bottom sortRowIconTriangle"
+                                            :class="{'sortRowIconActive':!taskQueryList.timeSort}"></i>
+                                    </div>
+                                </div>
+                                <div class="sortRow sortRowDivision" style="margin-top: 5px; cursor: auto;">
+                                    <span class="sortRowText">选择状态</span>
+                                </div>
+                                <div v-for="(fitem,findex) in taskFilterCriteria" :key="findex" class="sortRow"
+                                    @@click="handleFilterCriteria('task',fitem.value)">
+                                    <span class="sortRowText">{{ fitem.label }}</span>
+                                    <i v-if="fitem.checked" class="el-icon-check sortRowIcon"></i>
+                                </div>
+                            </div>
+                            <i slot="reference" class="el-icon-more sidebar-searchRow-icon"></i>
+                        </el-popover>
+                    </div>
+                </div>
+                <el-scrollbar class="sidebar-main-container" wrap-class="scrollbar-wrapper">
+                    <template v-if="taskList&&taskList.length">
+                        <div class="sidebar-agentitem text-ellipsis"
+                        :class="{'sidebar-agentitem_active':scrollbarTaskIndex === ''}" @@click="handleTaskViewAll">
+                        全部任务
+                    </div>
+                    <div v-for="(item,index) in taskList" :key="index" class="sidebar-agentitem text-ellipsis"
+                        :class="{'sidebar-agentitem_active':scrollbarTaskIndex === index}" :title="item.name"
+                        @@click="handleTaskView('task',item,index)">
+                        {{ item.name }}
+                    </div>
+                    </template>
+                    <div v-else class="df-wn flex-ac flex-jc emptyData"
+                        style="flex-grow: 1;font-size: 14px;color: #5e6d82;margin-top:150px;">暂无数据</div>
+                </el-scrollbar>
+            </div>
+            @* 主体内容 *@
+            <div class="main-container agent-container">
+                @* 全部任务 *@
+                <template v-if="scrollbarTaskIndex === ''">
+                    <div class="df-wn flex-ac flex-js groupInfoRow">
+                        <div class="groupInfoRow-name text-ellipsis">
+                            全部任务
+                        </div>
+                        <div class="df-wn groupInfoRow-operation">
+                            <el-button type="primary" size="mini"
+                                @@click="handleTaskStartBatch('taskBatch')">批量启动</el-button>
+                            <el-button type="warning" size="mini"
+                                @@click="handleTaskForceStopBatch('taskBatch')">批量停止</el-button>
+                            <el-button type="danger" size="mini"
+                                @@click="handleTaskDeleteBatch('taskBatch')">批量删除</el-button>
+                        </div>
+                    </div>
+                    @* 255 *@
+                    <el-table ref="taskList" :data="taskList" key="taskList" :height="`calc(100vh - 300px)`"
+                        style="width: 100%;" @@selection-change="handleTaskSelectionChange">
+                        <el-table-column type="selection" width="30"></el-table-column>
+                        <el-table-column prop="name" label="运行任务" min-width="170" show-overflow-tooltip>
+                            <template slot-scope="{ row }">
+                                <i :class="[taskStateIcon[row.status],taskStateColor[row.status]]"></i>
+                                <span>{{ row.name }}</span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="开始时间" min-width="100">
+                            <template slot-scope="{ row }">
+                                {{ row.startTime | showFormatDate }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column label="持续时长" width="100">
+                            <template slot-scope="{ row }">
+                                {{ calculateDuration(row.startTime,row.endTime) }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column prop="modelName" label="模型名称" min-width="100" show-overflow-tooltip>
+                            <template slot-scope="{ row }">
+                                {{ row.modelName }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column prop="promptCommand" label="任务描述" min-width="130" show-overflow-tooltip>
+                            <template slot-scope="{ row }">
+                                {{ row.promptCommand }}
+                            </template>
+                        </el-table-column>
+                        <el-table-column fixed="right" label="操作" width="350">
+                            <template slot-scope="{ row,$index }">
+                                <el-button type="primary" size="mini"
+                                    @@click="viewAgentParameters('task', row)">智能体参数</el-button>
+                                <el-button type="primary" size="mini"
+                                    @@click="handleTaskView('task', row, $index)">详情</el-button>
+                                <el-button type="primary" size="mini"
+                                    @@click="handleTaskAgain('task', row)">再次执行</el-button>
+                                <el-button type="warning" size="mini"
+                                    @@click="handleTaskForceStop('task', row)">强制停止</el-button>
+                                <el-button type="danger" size="mini"
+                                    @@click="handleTaskDelet('task', row)">删除</el-button>
+                            </template>
+                        </el-table-column>
+                    </el-table>
+                </template>
+                <template v-else-if="taskDetails">
+                    <div class="df-wn flex-ac flex-js task-header">
+                        <div class="task-header_left">
+                            <div class="task-header1 text-ellipsis" :title="taskDetails.name">
+                                {{ taskDetails.name }}
+                            </div>
+                            <div class="task-header2" style="flex-shrink: 0;">
+                                <i :class="[taskStateIcon[taskDetails.status],taskStateColor[taskDetails.status]]"></i>
+                                {{ taskStateText[taskDetails.status] }}
+                            </div>
+                        </div>
+                        @* type="text" *@
+                        <div class="task-header_right">
+                            <el-button type="primary" size="mini"
+                                @@click="viewAgentParameters('taskDetail')">智能体参数</el-button>
+                            <el-button type="primary" size="mini"
+                                @@click="handleTaskAgain('task',taskDetails)">再次执行</el-button>
+                            <el-button type="warning" size="mini"
+                                @@click="handleTaskForceStop('task',taskDetails)">强制停止</el-button>
+                        </div>
+                    </div>
+                    <div class="df flex-ac flex-jc task-info">
+                        <div class="itembox">
+                            <div class="lable">任务开始时间:</div>
+                            <div class="value">{{ taskDetails.startTime |
+                                showFormatDate }}
+                            </div>
+                        </div>
+                        <div class="itembox">
+                            <div class="lable">模型:</div>
+                            <div class="value">{{ taskDetails.modelName }}</div>
+                        </div>
+                        <div class="itembox">
+                            <div class="lable">任务描述:</div>
+                            <div class="value">
+                                <span class="text-ellipsis">{{ taskDetails.promptCommand }}</span>
+                                @* 详情 type="primary" *@
+                                <el-button type="text" size="mini"
+                                    @@click="viewTaskDescription(taskDetails)">详情</el-button>
+                            </div>
+                        </div>
+                        <div class="itembox">
+                            <div class="lable">任务结束时间:</div>
+                            <div class="value">{{ taskDetails.endTime |
+                                showFormatDate }}</div>
+                        </div>
+                        <div class="itembox">
+                            <div class="lable">打分:</div>
+                            <div class="value">{{ taskDetails.score }}</div>
+                        </div>
+                        <div class="itembox">
+                            <div class="lable">任务评价:</div>
+                            <div class="value">
+                                @* 编辑 type="primary" *@
+                                <el-button type="text" size="mini" @@click="taskEvaluation(taskDetails)">编辑</el-button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="df-wn task-main">
+                        <div class="taskmain-record">
+                            <el-scrollbar ref="taskHistoryScrollbar" class="sidebar-taskrecord-container"
+                                wrap-class="scrollbar-wrapper">
+                                <div class="df-wn flex-dc taskrecord-listWrap">
+                                    <div v-for="ritem in taskHistoryList" :key="ritem.id" v-show="!taskMemberfilter || taskMemberfilterList.includes(ritem.fromAgentTemplateId)"
+                                        class="taskrecord-listWrap-item">
+                                        <div class="taskrecord-listWrap-item-head">
+                                            <span class="df-wn flex-ac flex-jc avatarBox">
+                                                <img :src="getTaskSenderInfo('task',ritem.fromAgentTemplateId).avastar | showAvatar"
+                                                    alt="">
+                                            </span>
+                                            <span class="name">{{
+                                                getTaskSenderInfo('task',ritem.fromAgentTemplateId).name }}</span>
+                                            <span class="time">{{ ritem.addTime | showFormatDate }}</span>
+                                        </div>
+                                        <task-html-renderer :content="ritem.messageHtml" />
+                                    </div>
+                                </div>
+                            </el-scrollbar>
+                        </div>
+                        <div class="taskmain-members">
+                            <el-input v-model="taskMemberfilter" placeholder="请输入名称搜索" suffix-icon="el-icon-search" style="margin-bottom: 15px;" @@input="handleTaskFilterChange($event,'task')"></el-input>
+                            <div class="taskmain-members-title">
+                                机器人·{{ taskMemberList ? taskMemberList.length : 0 }}
+                            </div>
+                            <el-scrollbar class="sidebar-taskmembers-container" wrap-class="scrollbar-wrapper">
+                                <div class="df-wn flex-dc taskmain-members-listWrap">
+                                    <div v-for="mitem in taskMemberList" :key="mitem.id" v-show="mitem.name.includes(taskMemberfilter)"
+                                        class="taskmain-members-listWrap-item">
+                                        <div class="df-wn flex-ac flex-jc avatarBox">
+                                            <img :src="mitem.avastar | showAvatar" alt="">
+                                        </div>
+                                        <span class="name text-ellipsis">{{ mitem.name }}</span>
+                                    </div>
+                                </div>
+                            </el-scrollbar>
+                        </div>
+                    </div>
+                </template>
+                <div v-else class="df-wn flex-ac flex-jc emptyData"
+                    style="flex-grow: 1;font-size: 14px;color: #5e6d82;margin-top:150px;">暂无数据</div>
+            </div>
+        </div>
+    </el-tab-pane>
+</el-tabs>
+
+@* 抽屉 新增|编辑 智能体 540px *@
+<el-drawer :visible.sync="visible.drawerAgent" direction="rtl" :with-header="false" :wrapper-closable="false"
+    :close-on-press-escape="false" size="960px">
+    <div class="drawerRtl">
+        @* 内容中的头（包括标题和关闭图标） *@
+        <div class="drawerRtl__header">
+            <div class="drawerRtl__header__title">{{ agentForm.id ? '编辑智能体' : '新增智能体' }}</div>
+            <div class="drawerRtl__header__close" @@click="handleElVisibleClose('drawerAgent')">&times;</div>
+        </div>
+        @* 内容中的主体内容 *@
+        <div class="drawerRtl__body">
+            <el-form v-if="visible.drawerAgent" ref="agentELForm" :model="agentForm" :rules="agentFormRules"
+                :size="elSize" label-position="left" label-width="130px" class="drawerForm-container">
+                <el-form-item label="智能体名称" prop="name">
+                    <el-input v-model="agentForm.name" placeholder="请填写"></el-input>
+                </el-form-item>
+                <el-form-item label="SystemMessage" required>
+                    <el-radio-group v-model="agentForm.systemMessageType">
+                        <el-radio label="1" border>自选</el-radio>
+                        <el-radio label="2" border>手动</el-radio>
+                    </el-radio-group>
+                </el-form-item>
+                <el-form-item v-if="agentForm.systemMessageType === '1'" label="自选" prop="systemMessage">
+                    @* @change="handleChange($event,'')" *@
+                    <load-more-select v-model="agentForm.systemMessage" service-type="systemMessage"
+                        direction="vertical" placeholder="请选择" />
+                </el-form-item>
+                <el-form-item v-if="agentForm.systemMessageType === '2'" label="手动输入" prop="systemMessage">
+                    <el-input  
+                       type="textarea"  
+                       v-model="agentForm.systemMessage"  
+                       @@change="handleIdentify"  
+                       placeholder="请填写"  
+                       :rows="4">  
+                    </el-input>
+                    
+                </el-form-item>
+                <el-form-item label="是否启用" prop="enable">
+                    <el-checkbox v-model="agentForm.enable">启用智能体</el-checkbox>
+                </el-form-item>
+                <el-form-item label="外接平台" prop="hookRobotType">
+                    <el-select v-model="agentForm.hookRobotType" style="width:100%" placeholder="请选择">
+                        <el-option label="None" :value="0"></el-option>
+                        <el-option label="WeChatMp" :value="1"></el-option>
+                        <el-option label="WeChatWorkRobot" :value="2"></el-option>
+                    </el-select>
+                </el-form-item>
+                <el-form-item label="外接平台参数" prop="hookRobotParameter">
+                    <el-input v-model="agentForm.hookRobotParameter" placeholder="请填写" :disabled="agentForm.hookRobotType === 0"></el-input>
+                </el-form-item>
+                <el-form-item label="Agent 头像" prop="avastar">
+                    <div class="df-wn flex-ac flex-js agentForm-agentAvatarBox">
+                        <div v-for="(aitem,aindex) in agentAvatarList" :key="aindex"
+                            class="df-wn flex-ac flex-jc agentAvatarBoxItem"
+                            :class="{'agentAvatarBoxItem-active':aitem === agentForm.avastar}"
+                            @@click="handleFormValidateField('agentELForm','agentForm','avastar',aitem)">
+                            <img :src="aitem" alt="">
+                        </div>
+                    </div>
+                </el-form-item>
+                <el-form-item label="Function Calls" prop="functionCallNames">
+                    <div class="function-call-container">
+                        <div style="margin-bottom: 8px;">
+                            <el-switch
+                                v-model="agentAutoAttachXncf"
+                                @@change="handleAutoAttachXncfChange"
+                                active-text="自动附加所有 XNCF 功能插件"
+                                inactive-text="手动选择">
+                            </el-switch>
+                            <el-tooltip content="开启后将自动附加所有已注册的 XNCF 功能插件，使智能体能自动识别并触发对应模块的功能" placement="top">
+                                <i class="el-icon-question" style="margin-left: 6px; color: #909399;"></i>
+                            </el-tooltip>
+                        </div>
+                        <div class="function-call-tags">
+                            <el-tag
+                                v-for="tag in agentForm.functionCallNames ? agentForm.functionCallNames.split(',').filter(x => x) : []"
+                                :key="tag"
+                                closable
+                                :disable-transitions="false"
+                                @@close="handleFunctionCallClose(tag)"
+                                class="function-call-tag">
+                                {{tag}}
+                            </el-tag>
+                            <el-input
+                                v-if="functionCallInputVisible"
+                                ref="functionCallInput"
+                                v-model="functionCallInputValue"
+                                class="input-new-tag"
+                                size="small"
+                                placeholder="可输入 Plugin 类名，或带有命名空间的完整名称"
+                                @@keyup.enter.native="handleFunctionCallInputConfirm"
+                                @@blur="handleFunctionCallInputConfirm">
+                            </el-input>
+                            <el-button v-else class="button-new-tag" size="small" @@click="showFunctionCallInput">+ 添加</el-button>
+                        </div>
+                        
+                        <div class="plugin-types-container" v-if="availablePluginTypes.length">
+                            <div class="plugin-types-title">可用插件类型:</div>
+                            <div class="plugin-types-list">
+                                <el-button
+                                    v-for="pluginType in availablePluginTypes"
+                                    :key="pluginType"
+                                    size="small"
+                                    type="info"
+                                    plain
+                                    class="plugin-type-btn"
+                                    @@click="handleAddPluginType(pluginType)">
+                                    {{ pluginType }}
+                                </el-button>
+                            </div>
+                        </div>
+                    </div>
+                </el-form-item>
+                
+                <el-form-item label="MCP Endpoints" prop="mcpEndpoints">
+                    <div class="mcp-endpoints-container">
+                        <div class="mcp-endpoints-list">
+                            <div v-for="(endpoint, name) in parsedMcpEndpoints" :key="name" class="mcp-endpoint-item">
+                                <div class="mcp-endpoint-info">
+                                    <span class="mcp-endpoint-name">{{name}}</span>
+                                    <span class="mcp-endpoint-url">{{endpoint.url}}</span>
+                                    <div v-if="endpoint.testResult && endpoint.testResult.success" class="mcp-endpoint-test-result">
+                                        <div class="test-status success">连接成功</div>
+                                        <el-button size="mini" type="primary" plain @@click="showMcpToolsDialog(endpoint)">
+                                            查看工具列表 ({{endpoint.testResult.tools ? endpoint.testResult.tools.length : 0}})
+                                        </el-button>
+                                    </div>
+                                    <div v-else-if="endpoint.testResult && !endpoint.testResult.success" class="mcp-endpoint-test-result">
+                                        <div class="test-status failed">连接失败: {{endpoint.testResult.message}}</div>
+                                    </div>
+                                </div>
+                                <div class="mcp-endpoint-actions">
+                                    <el-button 
+                                        size="mini" 
+                                        type="success" 
+                                        icon="el-icon-connection" 
+                                        circle 
+                                        @@click="testMcpEndpoint(name, endpoint)"
+                                        :loading="endpoint.testing"
+                                        style="margin-right: 5px;"
+                                        title="测试连接">
+                                    </el-button>
+                                    <el-button 
+                                        size="mini" 
+                                        type="primary" 
+                                        icon="el-icon-edit" 
+                                        circle 
+                                        @@click="handleMcpEndpointEdit(name, endpoint)"
+                                        style="margin-right: 5px;">
+                                    </el-button>
+                                    <el-button 
+                                        size="mini" 
+                                        type="danger" 
+                                        icon="el-icon-delete" 
+                                        circle 
+                                        @@click="handleMcpEndpointRemove(name)">
+                                    </el-button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mcp-endpoint-add" v-if="!mcpEndpointInputVisible">
+                            <el-button class="button-new-endpoint" size="small" @@click="showMcpEndpointInput">+ 添加 MCP Endpoint</el-button>
+                        </div>
+                        
+                        <div v-if="mcpEndpointInputVisible" class="mcp-endpoint-input-form">
+                            <div class="mcp-endpoint-form-title">{{ mcpEndpointEditMode ? '编辑 MCP Endpoint' : '添加 MCP Endpoint' }}</div>
+                            <el-input
+                                ref="mcpEndpointNameInput"
+                                v-model="mcpEndpointNameValue"
+                                class="input-endpoint-name"
+                                size="small"
+                                placeholder="Endpoint 名称 (例如: mcp-server-NCF-7)"
+                                style="margin-bottom: 10px; width: 100%">
+                            </el-input>
+                            
+                            <el-input
+                                ref="mcpEndpointUrlInput"
+                                v-model="mcpEndpointUrlValue"
+                                class="input-endpoint-url"
+                                size="small"
+                                placeholder="Endpoint URL (例如: http://localhost:5000/mcp/sse)"
+                                style="margin-bottom: 10px; width: 100%">
+                            </el-input>
+                            
+                            <div class="endpoint-input-actions">
+                                <el-button size="small" type="primary" @@click="handleMcpEndpointInputConfirm">确认</el-button>
+                                <el-button size="small" @@click="cancelMcpEndpointInput">取消</el-button>
+                            </div>
+                        </div>
+                    </div>
+                </el-form-item>
+                
+                <el-form-item label="备注" prop="description">
+                    <el-input type="textarea" v-model="agentForm.description" :rows="4" placeholder="请填写(仅管理员可见)"></el-input>
+                </el-form-item>
+            </el-form>
+        </div>
+        @* 内容中固定的footer *@
+        <div class="drawerRtl__footer text-right">
+            <el-button :size="elSize" @@click="handleElVisibleClose('drawerAgent')">取消</el-button>
+            <el-button :size="elSize" type="primary" @@click="handleElVisibleSubmit('drawerAgent')">确认</el-button>
+        </div>
+    </div>
+</el-drawer>
+@* 抽屉 新增|编辑 组 *@
+<el-drawer :visible.sync="visible.drawerGroup" direction="rtl" :with-header="false" :wrapper-closable="false"
+    :close-on-press-escape="false" size="960px">
+    <div class="drawerRtl">
+        @* 内容中的头（包括标题和关闭图标） *@
+        <div class="drawerRtl__header">
+            <div class="drawerRtl__header__title">{{ groupForm.id ? '编辑组' : '新增组' }} </div>
+            <div class="drawerRtl__header__close" @@click="handleElVisibleClose('drawerGroup')">&times;</div>
+        </div>
+        @* 内容中的主体内容 *@
+        <div class="drawerRtl__body">
+            <el-form v-if="visible.drawerGroup" ref="groupELForm" :model="groupForm" :rules="groupFormRules"
+                :size="elSize" label-position="left" label-width="130px" class="drawerForm-container">
+                <el-form-item label="组名称" prop="name">
+                    <el-input v-model="groupForm.name" placeholder="请填写"></el-input>
+                </el-form-item>
+                <el-form-item label="组成员" prop="members">
+                    <div class="groupFMB">
+                        <div class="df-wn flex-ac flex-jsb" style="gap: 10px;margin-bottom: 10px;">
+                            <div class="df-wn flex-ac" style="gap: 10px;">
+                                <el-input v-model="groupAgentQueryList.filter" size="small"
+                                    placeholder="请填写"></el-input>
+                                <el-button size="small" icon="el-icon-search"
+                                    @@click="handleFilterChange(groupAgentQueryList.filter,'groupAgent')">搜索</el-button>
+                            </div>
+                            <div class="groupFMB_filter_addBtn" @@click="handleElVisibleOpenBtn('dialogGroupAgent')">
+                                新增智能体
+                            </div>
+                        </div>
+                        <div class="df-wn flex-as flex-js" style="gap: 10px;margin-bottom: 10px;">
+                            <span class="groupFMB_ma_label">已选择:</span>
+                            <div class="groupFMB_ma_list">
+                                <div class="df flex-ac flex-js" style="gap:10px">
+                                    <div v-for="(item,index) in groupForm.members" :key="item.id"
+                                        class="df-wn flex-ac groupFMB_ma_list_item">
+                                        <span class="groupFMB_ma_list_item_text">{{ item.name }}</span>
+                                        <i class="el-icon-close cursorPointer"
+                                            @@click="groupMembersCancel(item,index)"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <el-table ref="groupAgentTable" key="groupAgentTable" :data="groupAgentList" max-height="447"
+                            style="width: 100%;margin-bottom: 10px;border: 1px solid rgba(229, 229, 229, 1);"
+                            @@selection-change="handleSelectionChange">
+                            <el-table-column type="selection" width="30"></el-table-column>
+                            <el-table-column prop="name" label="智能体名称" width="130"
+                                show-overflow-tooltip></el-table-column>
+                            <el-table-column prop="score" label="评分" width="100">
+                            </el-table-column>
+                            <el-table-column prop="description" label="描述" min-width="100">
+                            </el-table-column>
+                            <el-table-column fixed="right" label="操作" width="100">
+                                <template slot-scope="{ row }">
+                                    <el-button type="primary" size="small"
+                                        @@click="handleEditDrawerOpenBtn('dialogGroupAgent',row)">编辑</el-button>
+                                </template>
+                            </el-table-column>
+                        </el-table>
+                        @* <el-pagination small layout="prev, pager, next" :total="groupAgentTotal"
+                        @@current-change="getAgentListData($event,'groupAgent')"
+                        @@prev-click="getAgentListData($event,'groupAgent')"
+                        @@next-click="getAgentListData($event,'groupAgent')">
+                        </el-pagination> *@
+                    </div>
+                </el-form-item>
+                <el-form-item label="群主" prop="adminAgentTemplateId">
+                    @* @change="handleChange($event,'')" *@
+                    <load-more-select v-model="groupForm.adminAgentTemplateId" service-type='agent' placeholder="请选择" />
+                </el-form-item>
+                <el-form-item label="对接人" prop="enterAgentTemplateId">
+                    @* @change="handleChange($event,'')" *@
+                    <load-more-select v-model="groupForm.enterAgentTemplateId" service-type='agent' placeholder="请选择" />
+                </el-form-item>
+                <el-form-item label="说明">
+                    <el-input type="textarea" v-model="groupForm.description" :rows="4" placeholder="请填写"></el-input>
+                </el-form-item>
+            </el-form>
+        </div>
+        @* 内容中固定的footer *@
+        <div class="drawerRtl__footer text-right">
+            <el-button :size="elSize" @@click="handleElVisibleClose('drawerGroup')">取消</el-button>
+            <el-button :size="elSize" type="primary" @@click="handleElVisibleSubmit('drawerGroup')">确认</el-button>
+        </div>
+    </div>
+</el-drawer>
+@* 抽屉 启动 组 *@
+<el-drawer :visible.sync="visible.drawerGroupStart" direction="rtl" :with-header="false" :wrapper-closable="false"
+    :close-on-press-escape="false" size="960px">
+    <div class="drawerRtl">
+        @* 内容中的头（包括标题和关闭图标） *@
+        <div class="drawerRtl__header">
+            <div class="drawerRtl__header__title">启动群组</div>
+            <div class="drawerRtl__header__close" @@click="handleElVisibleClose('drawerGroupStart')">&times;</div>
+        </div>
+        @* 内容中的主体内容 *@
+        <div class="drawerRtl__body">
+            <el-form v-if="visible.drawerGroupStart" ref="groupStartELForm" :model="groupStartForm"
+                :rules="groupStartFormRules" :size="elSize" label-position="left" label-width="130px"
+                class="drawerForm-container">
+                <el-form-item label="选择群组" prop="groupName">
+                    <el-input v-model="groupStartForm.groupName" disabled placeholder="请填写"></el-input>
+                </el-form-item>
+                <el-form-item label="任务标题" prop="name">
+                    <el-input v-model="groupStartForm.name" placeholder="请填写"></el-input>
+                </el-form-item>
+                <el-form-item label="选择模型" prop="aiModelId">
+                    @* @change="handleChange($event,'')" *@
+                    <load-more-select v-model="groupStartForm.aiModelId" service-type="model" direction="vertical"
+                        placeholder="请选择" />
+                </el-form-item>
+                <el-form-item label="个性化智能体" prop="personality">
+                    <el-checkbox v-model="groupStartForm.personality">采用个性化参数运行智能体</el-checkbox>
+                </el-form-item>
+                <el-form-item label="任务描述" prop="promptCommand">
+                    <el-input type="textarea" v-model="groupStartForm.promptCommand" :rows="8"
+                        placeholder="我能帮你做什么"></el-input>
+                </el-form-item>
+                <el-form-item label="说明" prop="description">
+                    <el-input type="textarea" v-model="groupStartForm.description" :rows="8"
+                        placeholder="请填写"></el-input>
+                </el-form-item>
+            </el-form>
+        </div>
+        @* 内容中固定的footer *@
+        <div class="drawerRtl__footer text-right">
+            <el-button :size="elSize" @@click="handleElVisibleClose('drawerGroupStart')">取消</el-button>
+            <el-button :size="elSize" type="primary" @@click="handleElVisibleSubmit('drawerGroupStart')">确认</el-button>
+        </div>
+    </div>
+</el-drawer>
+@* Dialog 智能体 新增 *@
+<el-dialog :title="agentForm.id ? '编辑智能体' : '新增智能体'" :visible.sync="visible.dialogGroupAgent" :show-close="false"
+    :close-on-click-modal="false" :close-on-press-escape="false">
+    <el-form v-if="visible.dialogGroupAgent" ref="agentELForm" :model="agentForm" :rules="agentFormRules" :size="elSize"
+        label-position="left" label-width="130px" class="drawerForm-container">
+        <el-form-item label="智能体名称" prop="name">
+            <el-input v-model="agentForm.name" placeholder="请填写"></el-input>
+        </el-form-item>
+        <el-form-item label="SystemMessage" required>
+            <el-radio-group v-model="agentForm.systemMessageType">
+                <el-radio label="1" border>自选</el-radio>
+                <el-radio label="2" border>手动</el-radio>
+            </el-radio-group>
+        </el-form-item>
+        <el-form-item v-if="agentForm.systemMessageType === '1'" label="自选" prop="systemMessage">
+            <load-more-select v-model="agentForm.systemMessage" service-type="systemMessage" direction="vertical"
+                placeholder="请选择" />
+        </el-form-item>
+        <el-form-item v-if="agentForm.systemMessageType === '2'" label="手动输入" prop="systemMessage">
+            <el-input v-model="agentForm.systemMessage" placeholder="请填写"></el-input>
+        </el-form-item>
+        <el-form-item label="是否启用" prop="enable">
+            <el-checkbox v-model="agentForm.enable">启用智能体</el-checkbox>
+        </el-form-item>
+        <el-form-item label="说明" prop="description">
+            <el-input type="textarea" v-model="agentForm.description" :rows="4" placeholder="请填写"></el-input>
+        </el-form-item>
+        <el-form-item label="外接平台" prop="hookRobotType">
+            <el-select v-model="agentForm.hookRobotType" style="width:100%" placeholder="请选择">
+                <el-option label="None" :value="0"></el-option>
+                <el-option label="WeChatMp" :value="1"></el-option>
+                <el-option label="WeChatWorkRobot" :value="2"></el-option>
+            </el-select>
+        </el-form-item>
+        <el-form-item label="外接平台参数" prop="hookRobotParameter">
+            <el-input v-model="agentForm.hookRobotParameter" placeholder="请填写" :disabled="agentForm.hookRobotType === 0"></el-input>
+        </el-form-item>
+        <el-form-item label="Agent 头像" prop="avastar">
+            <div class="df-wn flex-ac flex-js agentForm-agentAvatarBox">
+                <div v-for="(aitem,aindex) in agentAvatarList" :key="aindex"
+                    class="df-wn flex-ac flex-jc agentAvatarBoxItem"
+                    :class="{'agentAvatarBoxItem-active':aitem === agentForm.avastar}"
+                    @@click="handleFormValidateField('agentELForm','agentForm','avastar',aitem)">
+                    <img :src="aitem" alt="">
+                </div>
+            </div>
+        </el-form-item>
+        <el-form-item label="Function Calls" prop="functionCallNames">
+            <div class="function-call-container">
+                <div style="margin-bottom: 8px;">
+                    <el-switch
+                        v-model="agentAutoAttachXncf"
+                        @@change="handleAutoAttachXncfChange"
+                        active-text="自动附加所有 XNCF 功能插件"
+                        inactive-text="手动选择">
+                    </el-switch>
+                    <el-tooltip content="开启后将自动附加所有已注册的 XNCF 功能插件，使智能体能自动识别并触发对应模块的功能" placement="top">
+                        <i class="el-icon-question" style="margin-left: 6px; color: #909399;"></i>
+                    </el-tooltip>
+                </div>
+                <div class="function-call-tags">
+                    <el-tag
+                        v-for="tag in agentForm.functionCallNames ? agentForm.functionCallNames.split(',').filter(x => x) : []"
+                        :key="tag"
+                        closable
+                        :disable-transitions="false"
+                        @@close="handleFunctionCallClose(tag)"
+                        class="function-call-tag">
+                        {{tag}}
+                    </el-tag>
+                    <el-input
+                        v-if="functionCallInputVisible"
+                        ref="functionCallInput"
+                        v-model="functionCallInputValue"
+                        class="input-new-tag"
+                        size="small"
+                        placeholder="可输入 Plugin 类名，或带有命名空间的完整名称"
+                        @@keyup.enter.native="handleFunctionCallInputConfirm"
+                        @@blur="handleFunctionCallInputConfirm">
+                    </el-input>
+                    <el-button v-else class="button-new-tag" size="small" @@click="showFunctionCallInput">+ 添加</el-button>
+                </div>
+                
+                <div class="plugin-types-container" v-if="availablePluginTypes.length">
+                    <div class="plugin-types-title">可用插件类型:</div>
+                    <div class="plugin-types-list">
+                        <el-button
+                            v-for="pluginType in availablePluginTypes"
+                            :key="pluginType"
+                            size="small"
+                            type="info"
+                            plain
+                            class="plugin-type-btn"
+                            @@click="handleAddPluginType(pluginType)">
+                            {{ pluginType }}
+                        </el-button>
+                    </div>
+                </div>
+            </div>
+        </el-form-item>
+        
+        <el-form-item label="MCP Endpoints" prop="mcpEndpoints">
+            <div class="mcp-endpoints-container">
+                <div class="mcp-endpoints-list">
+                    <div v-for="(endpoint, name) in parsedMcpEndpoints" :key="name" class="mcp-endpoint-item">
+                        <div class="mcp-endpoint-info">
+                            <span class="mcp-endpoint-name">{{name}}</span>
+                            <span class="mcp-endpoint-url">{{endpoint.url}}</span>
+                            <div v-if="endpoint.testResult && endpoint.testResult.success" class="mcp-endpoint-test-result">
+                                <div class="test-status success">连接成功</div>
+                                <el-button size="mini" type="primary" plain @@click="showMcpToolsDialog(endpoint)">
+                                    查看工具列表 ({{endpoint.testResult.tools ? endpoint.testResult.tools.length : 0}})
+                                </el-button>
+                            </div>
+                            <div v-else-if="endpoint.testResult && !endpoint.testResult.success" class="mcp-endpoint-test-result">
+                                <div class="test-status failed">连接失败: {{endpoint.testResult.message}}</div>
+                            </div>
+                        </div>
+                        <div class="mcp-endpoint-actions">
+                            <el-button 
+                                size="mini" 
+                                type="success" 
+                                icon="el-icon-connection" 
+                                circle 
+                                @@click="testMcpEndpoint(name, endpoint)"
+                                :loading="endpoint.testing"
+                                style="margin-right: 5px;"
+                                title="测试连接">
+                            </el-button>
+                            <el-button 
+                                size="mini" 
+                                type="primary" 
+                                icon="el-icon-edit" 
+                                circle 
+                                @@click="handleMcpEndpointEdit(name, endpoint)"
+                                style="margin-right: 5px;">
+                            </el-button>
+                            <el-button 
+                                size="mini" 
+                                type="danger" 
+                                icon="el-icon-delete" 
+                                circle 
+                                @@click="handleMcpEndpointRemove(name)">
+                            </el-button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mcp-endpoint-add" v-if="!mcpEndpointInputVisible">
+                    <el-button class="button-new-endpoint" size="small" @@click="showMcpEndpointInput">+ 添加 MCP Endpoint</el-button>
+                </div>
+                
+                <div v-if="mcpEndpointInputVisible" class="mcp-endpoint-input-form">
+                    <div class="mcp-endpoint-form-title">{{ mcpEndpointEditMode ? '编辑 MCP Endpoint' : '添加 MCP Endpoint' }}</div>
+                    <el-input
+                        ref="mcpEndpointNameInput"
+                        v-model="mcpEndpointNameValue"
+                        class="input-endpoint-name"
+                        size="small"
+                        placeholder="Endpoint 名称 (例如: mcp-server-NCF-7)"
+                        style="margin-bottom: 10px; width: 100%">
+                    </el-input>
+                    
+                    <el-input
+                        ref="mcpEndpointUrlInput"
+                        v-model="mcpEndpointUrlValue"
+                        class="input-endpoint-url"
+                        size="small"
+                        placeholder="Endpoint URL (例如: http://localhost:5000/mcp/sse)"
+                        style="margin-bottom: 10px; width: 100%">
+                    </el-input>
+                    
+                    <div class="endpoint-input-actions">
+                        <el-button size="small" type="primary" @@click="handleMcpEndpointInputConfirm">确认</el-button>
+                        <el-button size="small" @@click="cancelMcpEndpointInput">取消</el-button>
+                    </div>
+                </div>
+            </div>
+        </el-form-item>
+    </el-form>
+    <div slot="footer" class="dialog-footer">
+        <el-button @@click="handleElVisibleClose('dialogGroupAgent')">取 消</el-button>
+        <el-button type="primary" @@click="handleElVisibleSubmit('dialogGroupAgent')">确 定</el-button>
+    </div>
+</el-dialog>
+@* Dialog Carousel 智能体 参数列表 *@
+<el-dialog title="智能体参数" :visible.sync="visible.dialogAgentParameter" :show-close="false" :close-on-click-modal="false"
+    :close-on-press-escape="false" width="80%">
+    <div class="dialog-agentParameters">
+        <el-tabs v-model="agentParameterTabsValue">
+            <el-tab-pane v-for="(item, index) in agentParameterList" :key="item.name" :label="item.name" :name="index">
+                <div class="df-wn flex-as flex-jsb agentParameters-head">
+                        <div class="df-wn flex-ac flex-js headavatar">
+                            <div class="df-wn flex-ac flex-jc avatarBox">
+                                <img :src="item.avastar | showAvatar" alt="">
+                            </div>
+                            <div class="namebox">
+                                <div class="name text-ellipsis">
+                                    {{ item.name }}
+                                </div>
+                                <div class="description text-ellipsis-3line">
+                                    {{ item.description }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="df-wn flex-dc flex-jsb headitem">
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">靶场:</span>
+                                <span class="value">
+                                    {{ handlePromptShowName('1',item) }}
+                                </span>
+                            </div>
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">靶道:</span>
+                                <span class="value">
+                                    {{ handlePromptShowName('2',item) }}
+                                </span>
+                            </div>
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">模型:</span>
+                                <span class="value">{{ item.aiModelDto ? item.aiModelDto.deploymentName : '' }}</span>
+                            </div>
+                        </div>
+                        <div class="df-wn flex-dc flex-jsb headitem">
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">Top_p:</span>
+                                <span class="value">{{ item.promptItemDto ?item.promptItemDto.topP : '' }} </span>
+                            </div>
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">MaxToken:</span>
+                                <span class="value">{{ item.promptItemDto ?item.promptItemDto.maxToken : '' }} </span>
+                            </div>
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">Presence_penalty:</span>
+                                <span class="value">{{ item.promptItemDto ?item.promptItemDto.presencePenalty : '' }} </span>
+                            </div>
+                        </div>
+                        <div class="df-wn flex-dc flex-jsb headitem">
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">Temperature:</span>
+                                <span class="value">{{ item.promptItemDto ?item.promptItemDto.temperature : '' }} </span>
+                            </div>
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">Frequeny_penalty:</span>
+                                <span class="value">{{ item.promptItemDto ?item.promptItemDto.frequencyPenalty : '' }} </span>
+                            </div>
+                            <div class="df-wn flex-ac flex-js itemBox">
+                                <span class="label">StopSequences:</span>
+                                <span class="value">{{ item.promptItemDto ?item.promptItemDto.stopSequences : '' }} </span>
+                            </div>
+                        </div>
+                </div>
+                <div class="df-wn flex-as agentParameters-main">
+                    <div class="promptContent">
+                        <div class="prompt-title">
+                            Prompt
+                        </div>
+                        <div class="prompt-value" style="white-space: pre-wrap;">
+                            {{ item.promptItemDto ? item.promptItemDto.content : (item.systemMessage || '') }}
+                        </div>
+                    </div>
+                    <div class="promptResult">
+                        <div class="prompt-title">
+                            <div>
+                                <img src="~/images/AgentsManager/prompt_selectPrompt.svg" alt="" style="width: 15px;height:15px;" />
+                                <span class="label">靶场:</span>
+                                <span class="value">{{ item.promptRangeDto ? item.promptRangeDto.alias : '--' }}</span>
+                            </div>
+                            <div>
+                                <span class="label">靶道:</span>
+                                <span class="value">{{ item.promptItemDto ? item.promptItemDto.fullVersion : '--' }}</span>
+                            </div>
+                            <div>
+                                <span class="label">瞄准:</span>
+                                <span class="value">{{ item.promptItemDto ? (item.promptItemDto.nickName || '--') : '--' }}</span>
+                            </div>
+                            <div>
+                                <span class="label">平均分:</span>
+                                <span class="value">{{ item.promptItemDto ? scoreFormatter(item.promptItemDto.evalAvgScore) : '--' }}</span>
+                            </div>
+                            <div>
+                                <span class="label">最高分:</span>
+                                <span class="value">{{ item.promptItemDto ? scoreFormatter(item.promptItemDto.evalMaxScore) : '--' }}</span>
+                            </div>
+                        </div>
+                        <div class="prompt-value">
+                            @* <i class="far fa-bullseye-arrow" ></i> *@
+                            <div v-for="(oitem,oindex) in item.outputList" :key="oitem.id" class="contentBoxItem">
+                    <div class="promptResult_Item_Title">
+                        <div class="promptReultTimeArea">
+                            <span>{{oitem.addTime}} [耗时(毫秒):{{oitem.costTime}}]</span>
+                        </div>
+                        <div class="copyButtonArea">
+                            <a href="javascript:void(0);" @@click="copyText('2',oitem)" title="复制带格式的 HTML 代码"><i class="fa fa-copy"></i> HTML</a>
+                            <a href="javascript:void(0);" @@click="copyText('1',oitem)" title="复制原始内容（例如将复制 markdown 标记）"><i class="fa fa-copy"></i> 原始</a>
+                        </div>
+                    </div>
+                    <task-html-renderer class="contentRow" :content="oitem.resultStringHtml" />
+                </div>
+                        </div>
+                    </div>
+                </div>
+            </el-tab-pane>
+        </el-tabs>
+    </div>
+    <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @@click="handleElVisibleClose('dialogAgentParameter')">关 闭</el-button>
+    </div>
+</el-dialog>
+@* Dialog 任务描述 *@
+<el-dialog title="任务描述" :visible.sync="visible.dialogTaskDescription" :show-close="false" :close-on-click-modal="false"
+    :close-on-press-escape="false">
+    <div class="dialog-describeContent">
+        {{ describeContent }}
+    </div>
+    <div slot="footer" class="dialog-footer">
+        <el-button type="text" @@click="taskDescriptionCopy">
+            <i class="far fa-clone"></i>
+            一键复制
+        </el-button>
+        <el-button @@click="handleElVisibleClose('dialogTaskDescription')">关 闭</el-button>
+    </div>
+</el-dialog>
+@* Dialog 任务评价 *@
+<el-dialog title="任务评价" :visible.sync="visible.dialogTaskEvaluation" :show-close="false" :close-on-click-modal="false"
+    :close-on-press-escape="false">
+    <el-form v-if="visible.dialogTaskEvaluation" ref="evaluationELForm" :model="evaluationForm"
+        :rules="evaluationFormRules" :size="elSize" label-position="top" label-width="130px"
+        class="drawerForm-container">
+        <el-form-item label="请输入评分(0-10分)" prop="score">
+            @* <el-input v-model="evaluationForm.score" placeholder="请填写"
+            @@input="handleInputNum($event,'evaluationForm.score')"></el-input> *@
+            <el-slider v-model="evaluationForm.score" min="0" max="10" step="0.1"></el-slider>
+        </el-form-item>
+        <el-form-item label="请输入评价" prop="evaluation">
+            <el-input type="textarea" v-model="evaluationForm.evaluation" :rows="4" placeholder="请填写"></el-input>
+        </el-form-item>
+    </el-form>
+    <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @@click="handleElVisibleSubmit('dialogTaskEvaluation')">确 定</el-button>
+        <el-button @@click="handleElVisibleClose('dialogTaskEvaluation')">取 消</el-button>
+    </div>
+</el-dialog>
+@* Dialog MCP工具列表 *@
+<el-dialog title="MCP 工具列表" :visible.sync="visible.dialogMcpTools" :append-to-body="true" width="80%" :show-close="true" :destroy-on-close="false" center>
+    <div v-if="currentMcpTools && currentMcpTools.length > 0">
+        <el-table :data="currentMcpTools" style="width: 100%">
+            <el-table-column prop="name" label="工具名称" width="180"></el-table-column>
+            <el-table-column prop="description" label="描述"></el-table-column>
+            <el-table-column label="参数" width="300">
+                <template slot-scope="scope">
+                    <div v-if="scope.row.parameters && scope.row.parameters.length > 0">
+                        <div v-for="param in scope.row.parameters" :key="param.name" class="param-item-table">
+                            <strong>{{param.name}}</strong>: {{param.description}}
+                        </div>
+                    </div>
+                    <span v-else>无参数</span>
+                </template>
+            </el-table-column>
+        </el-table>
+    </div>
+    <div v-else class="empty-tools">
+        <div class="empty-text">没有可用的工具</div>
+    </div>
+    <div class="dialog-footer" slot="footer">
+        <el-button type="primary" @@click="visible.dialogMcpTools = false">关闭</el-button>
+    </div>
+</el-dialog>
+@section scripts {
+    <script src="~/js/AgentsManager/lib/axios.min.js"></script>
+    <script src="~/js/PromptRange/lib/marked.min.js"></script>
+    <script src="~/js/PromptRange/lib/three.min.js"></script>
+    <script src="~/js/PromptRange/lib/OrbitControls.js"></script>
+    <script src="~/js/AgentsManager/axios.js"></script>
+    <script src="~/js/AgentsManager/agent-3d.js"></script>
+    <script src="~/js/AgentsManager/index.js"></script>
+}
